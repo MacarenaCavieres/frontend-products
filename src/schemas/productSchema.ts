@@ -16,6 +16,10 @@ export const ProductDetailAPISchema = z.object({
     urlImage: z.string(),
     price: z.number(),
     quantity: z.number(),
+    brand: z.string(),
+    model: z.string(),
+    origin: z.string(),
+    usefulLife: z.string(),
     createdAt: z.string(),
     updatedAt: z.string(),
 });

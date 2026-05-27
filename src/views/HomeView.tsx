@@ -9,8 +9,6 @@ function HomeView() {
         queryFn: getAllProducts,
     });
 
-    console.log(location.pathname);
-
     if (isLoading) return "Cargando...";
 
     if (data)
