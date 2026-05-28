@@ -1,10 +1,7 @@
-import axios, { isAxiosError } from "axios";
+import { isAxiosError } from "axios";
 import type { DraftProduct, Product } from "@/types/productType";
-import { ProductDetailAPISchema, ProductsAPISchema } from "@/schemas/productSchema";
-
-const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL,
-});
+import { productDetailAPISchema, productsAPISchema } from "@/schemas/productSchema";
+import api from "@/lib/axios";
 
 export async function createProduct(product: DraftProduct) {
     try {
@@ -20,7 +17,7 @@ export async function createProduct(product: DraftProduct) {
 export async function getAllProducts() {
     try {
         const { data } = await api.get(`/api/products`);
-        const result = ProductsAPISchema.safeParse(data);
+        const result = productsAPISchema.safeParse(data);
         if (result.success) {
             return result.data;
         }
@@ -34,7 +31,7 @@ export async function getAllProducts() {
 export async function getProduct(id: Product["id"]) {
     try {
         const { data } = await api.get(`/api/products/${id}`);
-        const result = ProductDetailAPISchema.safeParse(data);
+        const result = productDetailAPISchema.safeParse(data);
         if (result.success) {
             return result.data;
         }

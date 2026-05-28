@@ -1,6 +1,6 @@
 import z from "zod";
 
-export const ProductAPISchema = z.object({
+export const productAPISchema = z.object({
     id: z.number(),
     name: z.string(),
     description: z.string(),
@@ -9,7 +9,7 @@ export const ProductAPISchema = z.object({
     quantity: z.number(),
 });
 
-export const ProductDetailAPISchema = z.object({
+export const productDetailAPISchema = z.object({
     id: z.number(),
     name: z.string(),
     description: z.string(),
@@ -24,8 +24,8 @@ export const ProductDetailAPISchema = z.object({
     updatedAt: z.string(),
 });
 
-export const ProductsAPISchema = z.array(ProductAPISchema);
+export const productsAPISchema = z.array(productAPISchema);
 
-export const DraftProductSchema = ProductAPISchema.omit({
+export const draftProductSchema = productAPISchema.omit({
     id: true,
 });
