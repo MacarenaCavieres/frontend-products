@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import type { DraftUser } from "@/types/authType";
 import { LucideUserRoundPlus } from "lucide-react";
 import { useForm } from "react-hook-form";
@@ -8,6 +8,8 @@ import { registerUser } from "@/services/authService";
 import { toast } from "react-toastify";
 
 function RegisterView() {
+    const navigate = useNavigate();
+
     const initialValues: DraftUser = {
         name: "",
         lastname: "",
@@ -29,9 +31,10 @@ function RegisterView() {
         onError: (response) => {
             toast.error(`Usuario no puede crearse, ${response.message}`);
         },
-        onSuccess: () => {
-            toast.success(`Usuario creado con éxito`);
+        onSuccess: (response) => {
+            toast.success(`Usuario ${response?.name} creado con éxito`);
             reset();
+            navigate("/auth/login");
         },
     });
 
@@ -120,7 +123,7 @@ function RegisterView() {
                             required: "La contraseña es obligatoria",
                             minLength: {
                                 value: 8,
-                                message: "La contraseña no puede tener menos de 8 carácteres",
+                                message: "La contraseña no puede tener menos de 8 caracteres",
                             },
                         })}
                     />

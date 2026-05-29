@@ -1,12 +1,40 @@
 import api from "@/lib/axios";
-import { userSchema } from "@/schemas/AuthSchema";
-import type { DraftUser } from "@/types/authType";
+import { loginResponseSchema, userSchema } from "@/schemas/authSchema";
+import type { DraftUser, LoginRequest } from "@/types/authType";
 import { isAxiosError } from "axios";
 
 export async function registerUser(user: DraftUser) {
     try {
         const { data } = await api.post(`/auth/register`, user);
-        console.log(data);
+        const result = userSchema.safeParse(data);
+        if (result.success) {
+            return result.data;
+        }
+    } catch (error) {
+        if (isAxiosError(error) && error.response) {
+            throw new Error(error.response.data.error, { cause: error });
+        }
+    }
+}
+
+export async function loginUser(formData: LoginRequest) {
+    try {
+        const { data } = await api.post(`/auth/login`, formData);
+        const result = loginResponseSchema.safeParse(data);
+        if (result.success) {
+            localStorage.setItem("auth_token", result.data.token);
+            return result.data;
+        }
+    } catch (error) {
+        if (isAxiosError(error) && error.response) {
+            throw new Error(error.response.data.error, { cause: error });
+        }
+    }
+}
+
+export async function getUser() {
+    try {
+        const { data } = await api.get(`/auth/user`);
         const result = userSchema.safeParse(data);
         if (result.success) {
             return result.data;
