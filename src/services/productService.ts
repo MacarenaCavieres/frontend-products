@@ -1,5 +1,5 @@
 import { isAxiosError } from "axios";
-import type { DraftProduct, Product } from "@/types/productType";
+import type { DraftProduct, ProductDetail } from "@/types/productType";
 import { productDetailAPISchema, productsAPISchema } from "@/schemas/productSchema";
 import api from "@/lib/axios";
 
@@ -28,7 +28,7 @@ export async function getAllProducts() {
     }
 }
 
-export async function getProduct(id: Product["id"]) {
+export async function getProduct(id: ProductDetail["id"]) {
     try {
         const { data } = await api.get(`/api/products/${id}`);
         const result = productDetailAPISchema.safeParse(data);

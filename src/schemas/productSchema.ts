@@ -1,13 +1,13 @@
 import z from "zod";
 
-export const productAPISchema = z.object({
-    id: z.number(),
-    name: z.string(),
-    description: z.string(),
-    urlImage: z.string(),
-    price: z.number(),
-    quantity: z.number(),
-});
+// export const productAPISchema = z.object({
+//     id: z.number(),
+//     name: z.string(),
+//     description: z.string(),
+//     urlImage: z.string(),
+//     price: z.number(),
+//     quantity: z.number(),
+// });
 
 export const productDetailAPISchema = z.object({
     id: z.number(),
@@ -24,8 +24,8 @@ export const productDetailAPISchema = z.object({
     updatedAt: z.string(),
 });
 
-export const productsAPISchema = z.array(productAPISchema);
+export const productsAPISchema = z.array(productDetailAPISchema);
 
-export const draftProductSchema = productAPISchema.omit({
+export const draftProductSchema = productDetailAPISchema.omit({
     id: true,
 });

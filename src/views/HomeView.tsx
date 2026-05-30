@@ -4,12 +4,13 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 
 function HomeView() {
-    const { data, isLoading } = useQuery({
+    const { data, isLoading, isError } = useQuery({
         queryKey: ["products"],
         queryFn: getAllProducts,
     });
 
     if (isLoading) return "Cargando...";
+    if (isError) return "Hubo un error...";
 
     if (data)
         return (

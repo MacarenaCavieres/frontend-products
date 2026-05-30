@@ -1,9 +1,9 @@
 import z from "zod";
 
-enum RoleList {
-    USER = "USER",
-    SUPERVISOR = "SUPERVISOR",
-    ADMIN = "ADMIN",
+export enum RoleList {
+    ROLE_USER = "ROLE_USER",
+    ROLE_SUPERVISOR = "ROLE_SUPERVISOR",
+    ROLE_ADMIN = "ROLE_ADMIN",
 }
 
 export const userSchema = z.object({
@@ -28,5 +28,5 @@ export const loginResponseSchema = z.object({
     lastname: z.string(),
     email: z.string(),
     token: z.string(),
-    roles: z.array(z.enum(RoleList)),
+    roles: z.array(z.enum(Object.values(RoleList) as [string, ...string[]])),
 });

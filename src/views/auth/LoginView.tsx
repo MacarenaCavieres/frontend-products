@@ -1,4 +1,5 @@
 import ErrorsMessage from "@/components/ErrorsMessage";
+import Spinner from "@/components/Spinner";
 import { loginUser } from "@/services/authService";
 import type { LoginRequest } from "@/types/authType";
 import { useMutation } from "@tanstack/react-query";
@@ -22,7 +23,7 @@ function LoginView() {
         formState: { errors },
     } = useForm<LoginRequest>({ defaultValues: initialValues });
 
-    const mutation = useMutation({
+    const { mutate, isPending } = useMutation({
         mutationFn: loginUser,
         onError: () => {
             toast.error("Hubo un error, intentelo mas tarde");
@@ -35,7 +36,7 @@ function LoginView() {
     });
 
     const handleLogin = (formData: LoginRequest) => {
-        mutation.mutate(formData);
+        mutate(formData);
     };
 
     return (
@@ -75,17 +76,15 @@ function LoginView() {
                         placeholder="Ingrese su contraseña"
                         id="password"
                         className="border rounded p-2 placeholder-[#607B8F]"
-                        {...register("password", {
-                            minLength: {
-                                value: 8,
-                                message: "La contraseña no puede tener menos de 8 caracteres",
-                            },
-                        })}
+                        {...register("password")}
                     />
                     {errors.password && <ErrorsMessage>{errors.password.message}</ErrorsMessage>}
                 </div>
-                <button className="p-3 rounded-xl bg-[#202940] text-[#E6E6E6] uppercase text-xl cursor-pointer mt-2">
-                    Ingresar
+                <button
+                    className="p-3 rounded-xl bg-[#202940] text-[#E6E6E6] uppercase text-xl cursor-pointer mt-2"
+                    disabled={isPending}
+                >
+                    {isPending ? <Spinner /> : "Ingresar"}
                 </button>
                 <div>
                     <p>

@@ -23,6 +23,9 @@ export async function loginUser(formData: LoginRequest) {
         const result = loginResponseSchema.safeParse(data);
         if (result.success) {
             localStorage.setItem("auth_token", result.data.token);
+            localStorage.setItem("username", `${result.data.name} ${result.data.lastname}`);
+            localStorage.setItem("user_email", result.data.email);
+            localStorage.setItem("user_roles", JSON.stringify(result.data.roles));
             return result.data;
         }
     } catch (error) {

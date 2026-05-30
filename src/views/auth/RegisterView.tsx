@@ -6,6 +6,7 @@ import ErrorsMessage from "@/components/ErrorsMessage";
 import { useMutation } from "@tanstack/react-query";
 import { registerUser } from "@/services/authService";
 import { toast } from "react-toastify";
+import Spinner from "@/components/Spinner";
 
 function RegisterView() {
     const navigate = useNavigate();
@@ -26,7 +27,7 @@ function RegisterView() {
         formState: { errors },
     } = useForm<DraftUser>({ defaultValues: initialValues });
 
-    const mutation = useMutation({
+    const { mutate, isPending } = useMutation({
         mutationFn: registerUser,
         onError: (response) => {
             toast.error(`Usuario no puede crearse, ${response.message}`);
@@ -39,7 +40,7 @@ function RegisterView() {
     });
 
     const handleRegister = (formData: DraftUser) => {
-        mutation.mutate(formData);
+        mutate(formData);
     };
 
     return (
@@ -148,8 +149,11 @@ function RegisterView() {
                         <ErrorsMessage>{errors.confirm_password.message}</ErrorsMessage>
                     )}
                 </div>
-                <button className="p-3 rounded-xl bg-[#202940] text-[#E6E6E6] uppercase text-xl cursor-pointer mt-2">
-                    Registrarse
+                <button
+                    className="p-3 rounded-xl bg-[#202940] text-[#E6E6E6] uppercase text-xl cursor-pointer mt-2"
+                    disabled={isPending}
+                >
+                    {isPending ? <Spinner /> : "Registrarse"}
                 </button>
                 <div>
                     <p>
