@@ -41,3 +41,17 @@ export async function getProduct(id: ProductDetail["id"]) {
         }
     }
 }
+
+export async function updateProduct(product: ProductDetail) {
+    try {
+        const { data } = await api.put(`/api/products/${product.id}`, product);
+        const result = productDetailAPISchema.safeParse(data);
+        if (result.success) {
+            return result.data;
+        }
+    } catch (error) {
+        if (isAxiosError(error) && error.response) {
+            throw new Error(error.response.data.error, { cause: error });
+        }
+    }
+}

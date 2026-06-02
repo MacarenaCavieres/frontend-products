@@ -1,12 +1,19 @@
 import type { ProductDetail } from "@/types/productType";
 import { useForm } from "react-hook-form";
 import ErrorsMessage from "../ErrorsMessage";
+import Spinner from "../Spinner";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { updateProduct } from "@/services/productService";
+import { toast } from "react-toastify";
+import type { Dispatch } from "react";
 
 type Props = {
     product: ProductDetail | undefined;
+    handleCloseModal: () => void;
+    setIsEditMode: Dispatch<React.SetStateAction<boolean>>;
 };
 
-function EditProductForm({ product }: Props) {
+function EditProductForm({ product, handleCloseModal, setIsEditMode }: Props) {
     const {
         register,
         handleSubmit,
@@ -14,10 +21,31 @@ function EditProductForm({ product }: Props) {
         formState: { errors },
     } = useForm<ProductDetail>({ defaultValues: product });
 
-    const handleEditProduct = (formData: ProductDetail) => {};
+    const queryClient = useQueryClient();
+
+    const { mutate, isPending } = useMutation({
+        mutationFn: updateProduct,
+        onError: () => {
+            toast.error("No se pudo actualizar el producto");
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["productInventoryDetail"] });
+            queryClient.invalidateQueries({ queryKey: ["productsInventory"] });
+            toast.success("Producto actualizado correctamente");
+            reset();
+            setIsEditMode(false);
+        },
+    });
+
+    const handleEditProduct = (formData: ProductDetail) => {
+        mutate(formData);
+    };
 
     return (
-        <form onSubmit={handleSubmit(handleEditProduct)}>
+        <form
+            onSubmit={handleSubmit(handleEditProduct)}
+            className="flex flex-col space-y-6 border rounded-xl p-4"
+        >
             <div className="flex flex-col gap-2">
                 <label htmlFor="urlImage" className="font-semibold">
                     URL Imagen
@@ -29,7 +57,7 @@ function EditProductForm({ product }: Props) {
                     className="border rounded p-2 placeholder-[#607B8F]"
                     {...register("urlImage", {
                         pattern: {
-                            value: /^https?:\/\/.+\.(jpg|jpeg|png|webp|gif|avif)(\?.*)?$/i,
+                            value: /^https?:\/\/[^\s/$.?#].[^\s]*$/i,
                             message:
                                 "Debe ser una URL válida (http/https) y terminar en una extensión de imagen (.jpg, .png, .webp)",
                         },
@@ -109,7 +137,7 @@ function EditProductForm({ product }: Props) {
                     {...register("brand", {
                         pattern: {
                             value: /^[a-zA-Z0-9áéíóúüñÁÉÍÓÚÜÑ\s.,()_/\-"'%+*]+$/,
-                            message: "El nombre contiene caracteres no permitidos (evite usar < o >)",
+                            message: "La marca contiene caracteres no permitidos (evite usar < o >)",
                         },
                     })}
                 />
@@ -127,7 +155,7 @@ function EditProductForm({ product }: Props) {
                     {...register("model", {
                         pattern: {
                             value: /^[a-zA-Z0-9áéíóúüñÁÉÍÓÚÜÑ\s.,()_/\-"'%+*]+$/,
-                            message: "El nombre contiene caracteres no permitidos (evite usar < o >)",
+                            message: "El modelo contiene caracteres no permitidos (evite usar < o >)",
                         },
                     })}
                 />
@@ -139,13 +167,13 @@ function EditProductForm({ product }: Props) {
                 </label>
                 <input
                     type="text"
-                    placeholder="Ingrese el modelo del producto"
+                    placeholder="Ingrese el origen del producto"
                     id="origin"
                     className="border rounded p-2 placeholder-[#607B8F]"
                     {...register("origin", {
                         pattern: {
                             value: /^[a-zA-Z0-9áéíóúüñÁÉÍÓÚÜÑ\s.,()_/\-"'%+*]+$/,
-                            message: "El nombre contiene caracteres no permitidos (evite usar < o >)",
+                            message: "El origen contiene caracteres no permitidos (evite usar < o >)",
                         },
                     })}
                 />
@@ -163,11 +191,47 @@ function EditProductForm({ product }: Props) {
                     {...register("usefulLife", {
                         pattern: {
                             value: /^[a-zA-Z0-9áéíóúüñÁÉÍÓÚÜÑ\s.,()_/\-"'%+*]+$/,
-                            message: "El nombre contiene caracteres no permitidos (evite usar < o >)",
+                            message:
+                                "El campo de la vida útil contiene caracteres no permitidos (evite usar < o >)",
                         },
                     })}
                 />
                 {errors.usefulLife && <ErrorsMessage>{errors.usefulLife.message}</ErrorsMessage>}
+            </div>
+            <div className="flex flex-col gap-2">
+                <label htmlFor="description" className="font-semibold">
+                    Descripción
+                </label>
+                <textarea
+                    placeholder="Ingrese la vida útil del producto"
+                    id="description"
+                    className="border rounded p-2 placeholder-[#607B8F]"
+                    rows={6}
+                    {...register("description", {
+                        pattern: {
+                            value: /^[a-zA-Z0-9áéíóúüñÁÉÍÓÚÜÑ\s.,()_/\-"'%+*]+$/,
+                            message: "La descripción contiene caracteres no permitidos (evite usar < o >)",
+                        },
+                    })}
+                ></textarea>
+                {errors.description && <ErrorsMessage>{errors.description.message}</ErrorsMessage>}
+            </div>
+
+            <div className="mt-6 flex justify-end gap-10">
+                <button
+                    className="bg-slate-800 hover:bg-slate-900 text-white font-bold px-4 py-2 rounded-lg cursor-pointer transition-colors"
+                    disabled={isPending}
+                >
+                    {isPending ? <Spinner /> : "Editar"}
+                </button>
+                <button
+                    type="button"
+                    onClick={handleCloseModal}
+                    className="bg-slate-800 hover:bg-slate-900 text-white font-bold px-4 py-2 rounded-lg cursor-pointer transition-colors"
+                    disabled={isPending}
+                >
+                    Cerrar
+                </button>
             </div>
         </form>
     );

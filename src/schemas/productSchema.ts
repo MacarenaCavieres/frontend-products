@@ -28,4 +28,6 @@ export const productsAPISchema = z.array(productDetailAPISchema);
 
 export const draftProductSchema = productDetailAPISchema.omit({
     id: true,
+    createdAt: true,
+    updatedAt: true,
 });
