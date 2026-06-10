@@ -24,22 +24,34 @@ function Table({ handleOpenModal }: Props) {
                     <thead>
                         <tr className="text-yellow-600 border-b  bg-[#294669]">
                             <th className="p-4">
-                                <p className="text-sm leading-none font-normal">ID</p>
+                                <p className="text-sm leading-none font-normal">
+                                    ID
+                                </p>
                             </th>
                             <th className="p-4">
-                                <p className="text-sm leading-none font-normal">Nombre</p>
+                                <p className="text-sm leading-none font-normal">
+                                    Nombre
+                                </p>
                             </th>
                             <th className="p-4">
-                                <p className="text-sm leading-none font-normal">Precio</p>
+                                <p className="text-sm leading-none font-normal">
+                                    Precio
+                                </p>
                             </th>
                             <th className="p-4">
-                                <p className="text-sm leading-none font-normal">Cantidad</p>
+                                <p className="text-sm leading-none font-normal">
+                                    Cantidad
+                                </p>
                             </th>
                             <th className="p-4">
-                                <p className="text-sm leading-none font-normal">Creado</p>
+                                <p className="text-sm leading-none font-normal">
+                                    Creado
+                                </p>
                             </th>
                             <th className="p-4">
-                                <p className="text-sm leading-none font-normal">Actualizado</p>
+                                <p className="text-sm leading-none font-normal">
+                                    Actualizado
+                                </p>
                             </th>
                             <th className="p-4">
                                 <p className="text-sm leading-none font-normal"></p>
@@ -48,31 +60,45 @@ function Table({ handleOpenModal }: Props) {
                     </thead>
                     <tbody>
                         {data.map((product) => (
-                            <tr className="hover:text-yellow-600" key={product.id}>
+                            <tr
+                                className="hover:text-yellow-600"
+                                key={product.id}
+                            >
                                 <td className="p-4">
-                                    <p className="text-sm font-bold">{product.id}</p>
+                                    <p className="text-sm font-bold">
+                                        {product.id}
+                                    </p>
                                 </td>
                                 <td className="p-4">
                                     <p className="text-sm">{product.name}</p>
                                 </td>
                                 <td className="p-4">
-                                    <p className="text-sm">{formatPrice(product.price)}</p>
+                                    <p className="text-sm">
+                                        {formatPrice(product.price)}
+                                    </p>
                                 </td>
                                 <td className="p-4">
-                                    <p className="text-sm">{product.quantity}</p>
+                                    <p className="text-sm">
+                                        {product.quantity}
+                                    </p>
                                 </td>
                                 <td className="p-4">
-                                    <p className="text-sm">{formatDateTime(product.createdAt)}</p>
+                                    <p className="text-sm">
+                                        {formatDateTime(product.createdAt)}
+                                    </p>
                                 </td>
                                 <td className="p-4">
-                                    <p className="text-sm">{formatDateTime(product.updatedAt)}</p>
+                                    <p className="text-sm">
+                                        {formatDateTime(product.updatedAt)}
+                                    </p>
                                 </td>
                                 <td className="p-4">
                                     <button
                                         className="font-semibold bg-amber-900 p-2 rounded-xl text-slate-300 hover:cursor-pointer"
-                                        onClick={() => handleOpenModal(product.id)}
+                                        onClick={() =>
+                                            handleOpenModal(product.id)
+                                        }
                                     >
-                                        {/* <Link to={`/inventory/${product.id}`}>Ver</Link> */}
                                         Ver
                                     </button>
                                 </td>

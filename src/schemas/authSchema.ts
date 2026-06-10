@@ -11,9 +11,12 @@ export const userSchema = z.object({
     name: z.string(),
     lastname: z.string(),
     email: z.string(),
+    roles: z.array(z.enum(Object.values(RoleList) as [string, ...string[]])),
     createdAt: z.iso.datetime(),
     updatedAt: z.iso.datetime(),
 });
+
+export const userSchemaCollection = z.array(userSchema);
 
 export const registerSchema = z.object({
     name: z.string(),

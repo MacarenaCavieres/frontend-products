@@ -1,12 +1,19 @@
 import { RoleList } from "@/schemas/authSchema";
-import { LucideHouse, LucideUser, LucideUserRoundCog, PackageOpen } from "lucide-react";
+import {
+    LucideHouse,
+    LucideUser,
+    LucideUserRoundCog,
+    PackageOpen,
+} from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 
 function Header() {
     const ulLiClass = ({ isActive }: { isActive: boolean }) =>
         `flex gap-1 items-center text-xl ${isActive ? "text-[#FF653F] font-bold" : "text-[#9A8678] hover:text-yellow-600"}`;
 
-    const roles: RoleList[] = JSON.parse(localStorage.getItem("user_roles") ?? "[]");
+    const roles: RoleList[] = JSON.parse(
+        localStorage.getItem("user_roles") ?? "[]",
+    );
     const username = localStorage.getItem("username");
 
     const navigate = useNavigate();
@@ -31,14 +38,14 @@ function Header() {
                     ) : (
                         <NavLink to="/auth/login" className={ulLiClass}>
                             <LucideUser size={16} />
-                            Inicio Sesión
+                            Iniciar Sesión
                         </NavLink>
                     )}
                     <NavLink to="/" className={ulLiClass}>
                         <LucideHouse size={16} />
                         Inicio
                     </NavLink>
-                    {(roles.includes(RoleList.ROLE_ADMIN) || roles.includes(RoleList.ROLE_SUPERVISOR)) && (
+                    {roles.includes(RoleList.ROLE_ADMIN) ? (
                         <>
                             <NavLink to="/inventory" className={ulLiClass}>
                                 <PackageOpen size={16} />
@@ -49,6 +56,13 @@ function Header() {
                                 Usuarios
                             </NavLink>
                         </>
+                    ) : (
+                        roles.includes(RoleList.ROLE_SUPERVISOR) && (
+                            <NavLink to="/inventory" className={ulLiClass}>
+                                <PackageOpen size={16} />
+                                Inventario
+                            </NavLink>
+                        )
                     )}
 
                     {username && (

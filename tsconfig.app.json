@@ -21,7 +21,6 @@
             "@/context/*": ["./src/context/*"],
             "@/schemas/*": ["./src/schemas/*"]
         },
-        "skipLibCheck": true,
 
         /* Bundler mode */
         "moduleResolution": "bundler",

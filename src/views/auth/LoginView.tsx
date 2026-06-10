@@ -76,7 +76,13 @@ function LoginView() {
                         placeholder="Ingrese su contraseña"
                         id="password"
                         className="border rounded p-2 placeholder-[#607B8F]"
-                        {...register("password")}
+                        {...register("password", {
+                            required: "La contraseña es obligatoria",
+                            minLength: {
+                                value: 8,
+                                message: "La contraseña no puede tener menos de 8 caracteres",
+                            },
+                        })}
                     />
                     {errors.password && <ErrorsMessage>{errors.password.message}</ErrorsMessage>}
                 </div>
