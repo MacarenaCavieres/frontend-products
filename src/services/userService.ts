@@ -1,5 +1,6 @@
 import api from "@/lib/axios";
-import { userSchemaCollection } from "@/schemas/authSchema";
+import { userSchema, userSchemaCollection } from "@/schemas/authSchema";
+import type { User } from "@/types/authType";
 import { isAxiosError } from "axios";
 
 export async function getUsers() {
@@ -9,6 +10,32 @@ export async function getUsers() {
         if (result.success) {
             return result.data;
         }
+    } catch (error) {
+        if (isAxiosError(error) && error.response) {
+            throw new Error(error.response.data.error, { cause: error });
+        }
+    }
+}
+
+export async function assignSupervisor(id: User["id"]) {
+    try {
+        const { data } = await api.post(`/auth/users/${id}/assign-supervisor`);
+        const result = userSchema.safeParse(data);
+        if (result.success) {
+            return result.data;
+        }
+    } catch (error) {
+        if (isAxiosError(error) && error.response) {
+            throw new Error(error.response.data.error, { cause: error });
+        }
+    }
+}
+
+export async function removeUser(id: User["id"]) {
+    try {
+        const { data } = await api.delete(`/auth/users/${id}`);
+
+        return data;
     } catch (error) {
         if (isAxiosError(error) && error.response) {
             throw new Error(error.response.data.error, { cause: error });
