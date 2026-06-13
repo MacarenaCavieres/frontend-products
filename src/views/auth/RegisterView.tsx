@@ -30,7 +30,7 @@ function RegisterView() {
     const { mutate, isPending } = useMutation({
         mutationFn: registerUser,
         onError: (response) => {
-            toast.error(`Usuario no puede crearse, ${response.message}`);
+            toast.error(`Usuario no puede crearse; ${response.message}`);
         },
         onSuccess: (response) => {
             toast.success(`Usuario ${response?.name} creado con éxito`);
@@ -141,13 +141,10 @@ function RegisterView() {
                         className="border rounded p-2 placeholder-[#607B8F]"
                         {...register("confirm_password", {
                             required: "Repetir Password es obligatorio",
-                            validate: (value) =>
-                                value === getValues("password") || "Las contraseñas no son iguales",
+                            validate: (value) => value === getValues("password") || "Las contraseñas no son iguales",
                         })}
                     />
-                    {errors.confirm_password && (
-                        <ErrorsMessage>{errors.confirm_password.message}</ErrorsMessage>
-                    )}
+                    {errors.confirm_password && <ErrorsMessage>{errors.confirm_password.message}</ErrorsMessage>}
                 </div>
                 <button
                     className="p-3 rounded-xl bg-[#202940] text-[#E6E6E6] uppercase text-xl cursor-pointer mt-2"

@@ -39,8 +39,8 @@ function CreateProductForm({ setIsModalCreateOpen }: Props) {
 
     const { mutate, isPending } = useMutation({
         mutationFn: createProduct,
-        onError: () => {
-            toast.error("Producto no se pudo crear");
+        onError: (response) => {
+            toast.error(`Producto no se pudo crear; ${response.message}`);
         },
         onSuccess: () => {
             toast.success("Producto creado exitosamente");
@@ -146,8 +146,7 @@ function CreateProductForm({ setIsModalCreateOpen }: Props) {
                                 {...register("name", {
                                     pattern: {
                                         value: /^[a-zA-Z0-9áéíóúüñÁÉÍÓÚÜÑ\s.,()_/\-"'%+*]+$/,
-                                        message:
-                                            "El nombre contiene caracteres no permitidos (evite usar < o >)",
+                                        message: "El nombre contiene caracteres no permitidos (evite usar < o >)",
                                     },
                                 })}
                             />
@@ -165,8 +164,7 @@ function CreateProductForm({ setIsModalCreateOpen }: Props) {
                                 {...register("brand", {
                                     pattern: {
                                         value: /^[a-zA-Z0-9áéíóúüñÁÉÍÓÚÜÑ\s.,()_/\-"'%+*]+$/,
-                                        message:
-                                            "El nombre contiene caracteres no permitidos (evite usar < o >)",
+                                        message: "El nombre contiene caracteres no permitidos (evite usar < o >)",
                                     },
                                 })}
                             />
@@ -184,8 +182,7 @@ function CreateProductForm({ setIsModalCreateOpen }: Props) {
                                 {...register("model", {
                                     pattern: {
                                         value: /^[a-zA-Z0-9áéíóúüñÁÉÍÓÚÜÑ\s.,()_/\-"'%+*]+$/,
-                                        message:
-                                            "El nombre contiene caracteres no permitidos (evite usar < o >)",
+                                        message: "El nombre contiene caracteres no permitidos (evite usar < o >)",
                                     },
                                 })}
                             />
@@ -203,8 +200,7 @@ function CreateProductForm({ setIsModalCreateOpen }: Props) {
                                 {...register("origin", {
                                     pattern: {
                                         value: /^[a-zA-Z0-9áéíóúüñÁÉÍÓÚÜÑ\s.,()_/\-"'%+*]+$/,
-                                        message:
-                                            "El nombre contiene caracteres no permitidos (evite usar < o >)",
+                                        message: "El nombre contiene caracteres no permitidos (evite usar < o >)",
                                     },
                                 })}
                             />
@@ -241,14 +237,11 @@ function CreateProductForm({ setIsModalCreateOpen }: Props) {
                                 {...register("description", {
                                     pattern: {
                                         value: /^[a-zA-Z0-9áéíóúüñÁÉÍÓÚÜÑ\s.,()_/\-"'%+*]+$/,
-                                        message:
-                                            "La descripción contiene caracteres no permitidos (evite usar < o >)",
+                                        message: "La descripción contiene caracteres no permitidos (evite usar < o >)",
                                     },
                                 })}
                             ></textarea>
-                            {errors.description && (
-                                <ErrorsMessage>{errors.description.message}</ErrorsMessage>
-                            )}
+                            {errors.description && <ErrorsMessage>{errors.description.message}</ErrorsMessage>}
                         </div>
 
                         <div className="mt-6 flex justify-end gap-10">

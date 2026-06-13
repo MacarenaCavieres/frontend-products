@@ -8,6 +8,8 @@ import AuthLayout from "@/layouts/AuthLayout";
 import RegisterView from "@/views/auth/RegisterView";
 import LoginView from "@/views/auth/LoginView";
 import UsersAdminView from "@/views/users/UsersAdminView";
+import ProtectedRoute from "@/components/ProtectedRoute";
+import { RoleList } from "@/schemas/authSchema";
 
 function Router() {
     return (
@@ -17,8 +19,14 @@ function Router() {
                 <Route element={<AppLayout />}>
                     <Route path="/" element={<HomeView />} />
                     <Route path="/products/:productId" element={<ProductDetailView />} />
-                    <Route path="/inventory" element={<InventoryView />} />
-                    <Route path="/users" element={<UsersAdminView />} />
+
+                    <Route element={<ProtectedRoute allowedRoutes={[RoleList.ROLE_SUPERVISOR, RoleList.ROLE_ADMIN]} />}>
+                        <Route path="/inventory" element={<InventoryView />} />
+                    </Route>
+
+                    <Route element={<ProtectedRoute allowedRoutes={[RoleList.ROLE_ADMIN]} />}>
+                        <Route path="/users" element={<UsersAdminView />} />
+                    </Route>
                 </Route>
                 <Route element={<AuthLayout />}>
                     <Route path="/auth/register" element={<RegisterView />} />

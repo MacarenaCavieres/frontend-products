@@ -25,8 +25,8 @@ function EditProductForm({ product, handleCloseModal, setIsEditMode }: Props) {
 
     const { mutate, isPending } = useMutation({
         mutationFn: updateProduct,
-        onError: () => {
-            toast.error("No se pudo actualizar el producto");
+        onError: (response) => {
+            toast.error(`No se pudo actualizar el producto; ${response.message}`);
         },
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["productInventoryDetail"] });
@@ -42,10 +42,7 @@ function EditProductForm({ product, handleCloseModal, setIsEditMode }: Props) {
     };
 
     return (
-        <form
-            onSubmit={handleSubmit(handleEditProduct)}
-            className="flex flex-col space-y-6 border rounded-xl p-4"
-        >
+        <form onSubmit={handleSubmit(handleEditProduct)} className="flex flex-col space-y-6 border rounded-xl p-4">
             <div className="flex flex-col gap-2">
                 <label htmlFor="urlImage" className="font-semibold">
                     URL Imagen
@@ -80,8 +77,7 @@ function EditProductForm({ product, handleCloseModal, setIsEditMode }: Props) {
                             message: "La cantidad no puede ser menor a 0",
                         },
                         valueAsNumber: true,
-                        validate: (value) =>
-                            Number.isInteger(value) || "La cantidad debe ser un número entero",
+                        validate: (value) => Number.isInteger(value) || "La cantidad debe ser un número entero",
                     })}
                 />
                 {errors.quantity && <ErrorsMessage>{errors.quantity.message}</ErrorsMessage>}
@@ -101,8 +97,7 @@ function EditProductForm({ product, handleCloseModal, setIsEditMode }: Props) {
                             message: "El precio no puede ser menor a 0",
                         },
                         valueAsNumber: true,
-                        validate: (value) =>
-                            Number.isInteger(value) || "La cantidad debe ser un número entero",
+                        validate: (value) => Number.isInteger(value) || "La cantidad debe ser un número entero",
                     })}
                 />
                 {errors.price && <ErrorsMessage>{errors.price.message}</ErrorsMessage>}
@@ -191,8 +186,7 @@ function EditProductForm({ product, handleCloseModal, setIsEditMode }: Props) {
                     {...register("usefulLife", {
                         pattern: {
                             value: /^[a-zA-Z0-9áéíóúüñÁÉÍÓÚÜÑ\s.,()_/\-"'%+*]+$/,
-                            message:
-                                "El campo de la vida útil contiene caracteres no permitidos (evite usar < o >)",
+                            message: "El campo de la vida útil contiene caracteres no permitidos (evite usar < o >)",
                         },
                     })}
                 />

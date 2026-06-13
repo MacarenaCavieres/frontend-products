@@ -12,7 +12,8 @@ export async function registerUser(user: DraftUser) {
         }
     } catch (error) {
         if (isAxiosError(error) && error.response) {
-            throw new Error(error.response.data.error, { cause: error });
+            const errorMessage = error.response.data.message || "Error desconocido en el servidor";
+            throw new Error(errorMessage, { cause: error });
         }
     }
 }
@@ -30,7 +31,8 @@ export async function loginUser(formData: LoginRequest) {
         }
     } catch (error) {
         if (isAxiosError(error) && error.response) {
-            throw new Error(error.response.data.error, { cause: error });
+            const errorMessage = error.response.data.message || "Error desconocido en el servidor";
+            throw new Error(errorMessage, { cause: error });
         }
     }
 }
@@ -44,7 +46,8 @@ export async function getUser() {
         }
     } catch (error) {
         if (isAxiosError(error) && error.response) {
-            throw new Error(error.response.data.error, { cause: error });
+            const errorMessage = error.response.data.message || "Error desconocido en el servidor";
+            throw new Error(errorMessage, { cause: error });
         }
     }
 }

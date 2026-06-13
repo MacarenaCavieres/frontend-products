@@ -1,8 +1,8 @@
-import type { Product } from "@/types/productType";
+import type { ProductDetail } from "@/types/productType";
 import { formatPrice } from "@/utils/formatPrice";
 
 type Props = {
-    product: Product;
+    product: ProductDetail;
 };
 function ProductCard({ product }: Props) {
     return (

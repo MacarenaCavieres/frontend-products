@@ -14,8 +14,8 @@ function UsersAdminView() {
     const queryClient = useQueryClient();
     const { mutate: mutateConfirm, isPending: isPendingConfirm } = useMutation({
         mutationFn: assignSupervisor,
-        onError: () => {
-            toast.error("No se pudo asignar el rol al usuario");
+        onError: (response) => {
+            toast.error(`No se pudo asignar el rol al usuario ${response.message}`);
         },
         onSuccess: () => {
             toast.success("Rol asignado correctamente");
@@ -26,8 +26,8 @@ function UsersAdminView() {
 
     const { mutate: mutateDelete, isPending: isPendingDelete } = useMutation({
         mutationFn: removeUser,
-        onError: () => {
-            toast.error("No se pudo eliminar usuario");
+        onError: (response) => {
+            toast.error(`No se pudo eliminar usuario; ${response.message}`);
         },
         onSuccess: () => {
             toast.success("Usuario eliminado correctamente");

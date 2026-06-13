@@ -12,7 +12,8 @@ export async function getUsers() {
         }
     } catch (error) {
         if (isAxiosError(error) && error.response) {
-            throw new Error(error.response.data.error, { cause: error });
+            const errorMessage = error.response.data.message || "Error desconocido en el servidor";
+            throw new Error(errorMessage, { cause: error });
         }
     }
 }
@@ -26,7 +27,8 @@ export async function assignSupervisor(id: User["id"]) {
         }
     } catch (error) {
         if (isAxiosError(error) && error.response) {
-            throw new Error(error.response.data.error, { cause: error });
+            const errorMessage = error.response.data.message || "Error desconocido en el servidor";
+            throw new Error(errorMessage, { cause: error });
         }
     }
 }
@@ -38,7 +40,8 @@ export async function removeUser(id: User["id"]) {
         return data;
     } catch (error) {
         if (isAxiosError(error) && error.response) {
-            throw new Error(error.response.data.error, { cause: error });
+            const errorMessage = error.response.data.message || "Error desconocido en el servidor";
+            throw new Error(errorMessage, { cause: error });
         }
     }
 }

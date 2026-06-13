@@ -1,28 +1,17 @@
+import { useAuth } from "@/hooks/useAuth";
 import { RoleList } from "@/schemas/authSchema";
-import {
-    LucideHouse,
-    LucideUser,
-    LucideUserRoundCog,
-    PackageOpen,
-} from "lucide-react";
+import { LucideHouse, LucideUser, LucideUserRoundCog, PackageOpen } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 
 function Header() {
+    const { logout, username, roles } = useAuth();
     const ulLiClass = ({ isActive }: { isActive: boolean }) =>
         `flex gap-1 items-center text-xl ${isActive ? "text-[#FF653F] font-bold" : "text-[#9A8678] hover:text-yellow-600"}`;
-
-    const roles: RoleList[] = JSON.parse(
-        localStorage.getItem("user_roles") ?? "[]",
-    );
-    const username = localStorage.getItem("username");
 
     const navigate = useNavigate();
 
     const handleLogout = () => {
-        localStorage.removeItem("auth_token");
-        localStorage.removeItem("username");
-        localStorage.removeItem("user_email");
-        localStorage.removeItem("user_roles");
+        logout();
         navigate("/");
     };
 

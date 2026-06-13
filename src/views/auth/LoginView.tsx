@@ -1,5 +1,6 @@
 import ErrorsMessage from "@/components/ErrorsMessage";
 import Spinner from "@/components/Spinner";
+import { useAuth } from "@/hooks/useAuth";
 import { loginUser } from "@/services/authService";
 import type { LoginRequest } from "@/types/authType";
 import { useMutation } from "@tanstack/react-query";
@@ -10,6 +11,7 @@ import { toast } from "react-toastify";
 
 function LoginView() {
     const navigate = useNavigate();
+    const { login } = useAuth();
 
     const initialValues: LoginRequest = {
         email: "",
@@ -25,13 +27,16 @@ function LoginView() {
 
     const { mutate, isPending } = useMutation({
         mutationFn: loginUser,
-        onError: () => {
-            toast.error("Hubo un error, intentelo mas tarde");
+        onError: (response) => {
+            toast.error(`Hubo un error, intentelo mas tarde; ${response.message}`);
         },
-        onSuccess: () => {
-            toast.success("Inicio de sesión exitoso");
-            reset();
-            navigate("/");
+        onSuccess: async (data) => {
+            if (data) {
+                await login(data.token, data.roles);
+                toast.success("Inicio de sesión exitoso");
+                reset();
+                navigate("/");
+            }
         },
     });
 

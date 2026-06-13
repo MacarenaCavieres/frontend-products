@@ -1,14 +1,5 @@
 import z from "zod";
 
-// export const productAPISchema = z.object({
-//     id: z.number(),
-//     name: z.string(),
-//     description: z.string(),
-//     urlImage: z.string(),
-//     price: z.number(),
-//     quantity: z.number(),
-// });
-
 export const productDetailAPISchema = z.object({
     id: z.number(),
     name: z.string(),

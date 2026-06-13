@@ -9,7 +9,8 @@ export async function createProduct(product: DraftProduct) {
         return data;
     } catch (error) {
         if (isAxiosError(error) && error.response) {
-            throw new Error(error.response.data.error, { cause: error });
+            const errorMessage = error.response.data.message || "Error desconocido en el servidor";
+            throw new Error(errorMessage, { cause: error });
         }
     }
 }
@@ -23,7 +24,8 @@ export async function getAllProducts() {
         }
     } catch (error) {
         if (isAxiosError(error) && error.response) {
-            throw new Error(error.response.data.error, { cause: error });
+            const errorMessage = error.response.data.message || "Error desconocido en el servidor";
+            throw new Error(errorMessage, { cause: error });
         }
     }
 }
@@ -37,7 +39,8 @@ export async function getProduct(id: ProductDetail["id"]) {
         }
     } catch (error) {
         if (isAxiosError(error) && error.response) {
-            throw new Error(error.response.data.error, { cause: error });
+            const errorMessage = error.response.data.message || "Error desconocido en el servidor";
+            throw new Error(errorMessage, { cause: error });
         }
     }
 }
@@ -51,7 +54,8 @@ export async function updateProduct(product: ProductDetail) {
         }
     } catch (error) {
         if (isAxiosError(error) && error.response) {
-            throw new Error(error.response.data.error, { cause: error });
+            const errorMessage = error.response.data.message || "Error desconocido en el servidor";
+            throw new Error(errorMessage, { cause: error });
         }
     }
 }
