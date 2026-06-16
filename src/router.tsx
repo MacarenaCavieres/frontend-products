@@ -10,6 +10,8 @@ import LoginView from "@/views/auth/LoginView";
 import UsersAdminView from "@/views/users/UsersAdminView";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { RoleList } from "@/schemas/authSchema";
+import ForgotPasswordView from "@/views/auth/ForgotPasswordView";
+import ResetPasswordView from "@/views/auth/ResetPasswordView";
 
 function Router() {
     return (
@@ -31,6 +33,8 @@ function Router() {
                 <Route element={<AuthLayout />}>
                     <Route path="/auth/register" element={<RegisterView />} />
                     <Route path="/auth/login" element={<LoginView />} />
+                    <Route path="/auth/forgot-password" element={<ForgotPasswordView />} />
+                    <Route path="/auth/reset-password" element={<ResetPasswordView />} />
                 </Route>
             </Routes>
         </BrowserRouter>

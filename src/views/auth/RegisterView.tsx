@@ -153,11 +153,19 @@ function RegisterView() {
                     {isPending ? <Spinner /> : "Registrarse"}
                 </button>
                 <div>
-                    <p>
+                    <p className="mb-2">
                         ¿Ya tienes cuenta? Ve al{" "}
                         <span>
                             <Link to="/auth/login" className="text-amber-900 font-bold">
                                 Login
+                            </Link>
+                        </span>
+                    </p>
+                    <p>
+                        ¿Se te olvido la contraseña? Ve a{" "}
+                        <span>
+                            <Link to="/auth/forgot-password" className="text-amber-900 font-bold">
+                                Recuperar contraseña
                             </Link>
                         </span>
                     </p>

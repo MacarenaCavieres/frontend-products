@@ -1,6 +1,6 @@
 import api from "@/lib/axios";
 import { loginResponseSchema, userSchema } from "@/schemas/authSchema";
-import type { DraftUser, LoginRequest } from "@/types/authType";
+import type { DraftUser, ForgotPasswordRequest, LoginRequest } from "@/types/authType";
 import { isAxiosError } from "axios";
 
 export async function registerUser(user: DraftUser) {
@@ -44,6 +44,17 @@ export async function getUser() {
         if (result.success) {
             return result.data;
         }
+    } catch (error) {
+        if (isAxiosError(error) && error.response) {
+            const errorMessage = error.response.data.message || "Error desconocido en el servidor";
+            throw new Error(errorMessage, { cause: error });
+        }
+    }
+}
+
+export async function forgotPassword(formData: ForgotPasswordRequest) {
+    try {
+        await api.post(`/auth/forgot-password`, formData);
     } catch (error) {
         if (isAxiosError(error) && error.response) {
             const errorMessage = error.response.data.message || "Error desconocido en el servidor";
