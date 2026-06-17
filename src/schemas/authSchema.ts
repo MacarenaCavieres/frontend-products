@@ -33,3 +33,8 @@ export const loginResponseSchema = z.object({
     token: z.string(),
     roles: z.array(z.enum(Object.values(RoleList) as [string, ...string[]])),
 });
+
+export const resetRequestSchema = z.object({
+    password: z.string(),
+    token: z.string(),
+});
