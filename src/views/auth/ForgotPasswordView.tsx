@@ -75,7 +75,7 @@ function ForgotPasswordView() {
                     className="p-3 rounded-xl bg-[#202940] text-[#E6E6E6] uppercase text-xl cursor-pointer mt-2 disabled:cursor-not-allowed"
                     disabled={isPending}
                 >
-                    {isPending ? <Spinner /> : "Enviar código"}
+                    {isPending ? <Spinner /> : "Enviar email"}
                 </button>
                 <div>
                     <p className="mb-2">

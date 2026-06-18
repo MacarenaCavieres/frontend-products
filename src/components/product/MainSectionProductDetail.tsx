@@ -1,12 +1,15 @@
-import type { ProductDetail } from "@/types/productType";
+import type { ProductDetail, Products } from "@/types/productType";
 import { formatPrice } from "@/utils/formatPrice";
 import { LucideStore, LucideTruck } from "lucide-react";
+import { useState } from "react";
 
 type Props = {
     data: ProductDetail;
 };
 
 function MainSectionProductDetail({ data }: Props) {
+    const handleAddToCart = (data: ProductDetail) => {};
+
     return (
         <div className="grid grid-cols-2 gap-14 mt-20 mx-auto items-start mb-20">
             <section className="flex flex-col gap-5">
@@ -19,14 +22,15 @@ function MainSectionProductDetail({ data }: Props) {
                         <p className="font-2xl font-bold text-5xl">{formatPrice(data.price)}</p>
                         <div className="flex gap-6">
                             <p className="text-slate-400 font-semibold">ID: {data.id}</p>
-                            <p className="text-slate-400 font-semibold">
-                                Cantidad disponible: {data.quantity}
-                            </p>
+                            <p className="text-slate-400 font-semibold">Cantidad disponible: {data.quantity}</p>
                         </div>
                         <div className="flex justify-between">
                             <p>Transferencia / Débito</p>
                             <div>
-                                <button className="bg-amber-400 text-amber-950 rounded-xl font-bold cursor-pointer p-3">
+                                <button
+                                    className="bg-amber-400 text-amber-950 rounded-xl font-bold cursor-pointer p-3"
+                                    onClick={() => handleAddToCart(data)}
+                                >
                                     Agregar al carrito
                                 </button>
                             </div>
