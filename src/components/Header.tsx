@@ -1,16 +1,9 @@
 import { useAuth } from "@/hooks/useAuth";
 import { RoleList } from "@/schemas/authSchema";
-import type { CartItem } from "@/types/productType";
 import { LucideHouse, LucideShoppingCart, LucideUser, LucideUserRoundCog, PackageOpen } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
-import type { CartActions } from "../reducers/cart-reducer";
 
-type Props = {
-    cart: CartItem[];
-    dispatch: React.ActionDispatch<[action: CartActions]>;
-};
-
-function Header({ cart, dispatch }: Props) {
+function Header() {
     const { logout, username, roles } = useAuth();
     const ulLiClass = ({ isActive }: { isActive: boolean }) =>
         `flex gap-1 items-center text-xl ${isActive ? "text-[#FF653F] font-bold" : "text-[#9A8678] hover:text-yellow-600"}`;

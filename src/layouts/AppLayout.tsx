@@ -1,18 +1,18 @@
 import { Outlet } from "react-router-dom";
 import Header from "@/components/Header";
 import { ToastContainer } from "react-toastify";
-import { useEffect, useReducer } from "react";
-import { cartReducer, initialState } from "../reducers/cart-reducer";
+import { useEffect } from "react";
+import { useCart } from "@/hooks/useCart";
 
 function AppLayout() {
-    const [state, dispatch] = useReducer(cartReducer, initialState);
+    const { state } = useCart();
 
     useEffect(() => {
         localStorage.setItem("cart", JSON.stringify(state.cart));
     }, [state.cart]);
     return (
         <>
-            <Header cart={state.cart} dispatch={dispatch} />
+            <Header />
             <main className="max-w-7xl mx-auto">
                 <Outlet />
             </main>

@@ -1,14 +1,17 @@
-import type { ProductDetail, Products } from "@/types/productType";
+import { useCart } from "@/hooks/useCart";
+import type { ProductDetail } from "@/types/productType";
 import { formatPrice } from "@/utils/formatPrice";
 import { LucideStore, LucideTruck } from "lucide-react";
-import { useState } from "react";
 
 type Props = {
     data: ProductDetail;
 };
 
 function MainSectionProductDetail({ data }: Props) {
-    const handleAddToCart = (data: ProductDetail) => {};
+    const { dispatch } = useCart();
+    const handleAddToCart = (data: ProductDetail) => {
+        dispatch({ type: "add-to-cart", payload: { newItem: data } });
+    };
 
     return (
         <div className="grid grid-cols-2 gap-14 mt-20 mx-auto items-start mb-20">

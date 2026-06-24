@@ -19,7 +19,8 @@
             "@/static/*": ["./src/static/*"],
             "@/store/*": ["./src/store/*"],
             "@/context/*": ["./src/context/*"],
-            "@/schemas/*": ["./src/schemas/*"]
+            "@/schemas/*": ["./src/schemas/*"],
+            "@/reducers/*": ["./src/reducers/*"]
         },
 
         /* Bundler mode */
