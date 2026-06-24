@@ -1,6 +1,10 @@
 import type { CartItem, ProductDetail, Products } from "@/types/productType";
 
-export type CartActions = { type: "add-to-cart"; payload: { newItem: ProductDetail } };
+export type CartActions =
+    | { type: "add-to-cart"; payload: { newItem: ProductDetail } }
+    | { type: "increase-quantity"; payload: { id: ProductDetail["id"] } }
+    | { type: "decrease-quantity"; payload: { id: ProductDetail["id"] } }
+    | { type: "remove-article"; payload: { id: ProductDetail["id"] } };
 
 export type CartState = {
     data: Products[];
@@ -17,6 +21,9 @@ export const initialState: CartState = {
     cart: localStorageProduct(),
 };
 
+const MAX_QUANTITY = 5;
+const MIN_QUANTITY = 1;
+
 export const cartReducer = (state: CartState = initialState, action: CartActions) => {
     if (action.type === "add-to-cart") {
         const itemExists = state.cart.find((item) => item.id === action.payload.newItem.id);
@@ -25,7 +32,11 @@ export const cartReducer = (state: CartState = initialState, action: CartActions
         if (itemExists) {
             updateCart = state.cart.map((item) => {
                 if (item.id === action.payload.newItem.id) {
-                    return { ...item, quantity: item.quantity + 1 };
+                    if (item.quantity < MAX_QUANTITY) {
+                        return { ...item, quantity: item.quantity + 1 };
+                    } else {
+                        return item;
+                    }
                 } else {
                     return item;
                 }
@@ -37,6 +48,38 @@ export const cartReducer = (state: CartState = initialState, action: CartActions
         return {
             ...state,
             cart: updateCart,
+        };
+    }
+
+    if (action.type === "increase-quantity") {
+        const updateCart = state.cart.map((item) => {
+            if (item.id === action.payload.id && item.quantity < MAX_QUANTITY) {
+                return { ...item, quantity: item.quantity + 1 };
+            }
+            return item;
+        });
+        return {
+            ...state,
+            cart: updateCart,
+        };
+    }
+
+    if (action.type === "decrease-quantity") {
+        const updateCart = state.cart.map((item) => {
+            if (item.id === action.payload.id && item.quantity > MIN_QUANTITY) {
+                return { ...item, quantity: item.quantity - 1 };
+            }
+            return item;
+        });
+        return {
+            ...state,
+            cart: updateCart,
+        };
+    }
+    if (action.type === "remove-article") {
+        return {
+            ...state,
+            cart: state.cart.filter((item) => item.id !== action.payload.id),
         };
     }
 
