@@ -22,3 +22,7 @@ export const draftProductSchema = productDetailAPISchema.omit({
     createdAt: true,
     updatedAt: true,
 });
+
+export const deliverySchema = z.object({
+    address: z.string(),
+});

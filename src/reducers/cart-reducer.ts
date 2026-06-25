@@ -1,14 +1,16 @@
-import type { CartItem, ProductDetail, Products } from "@/types/productType";
+import { deliveryOptions, type CartItem, type ProductDetail, type Products } from "@/types/productType";
 
 export type CartActions =
     | { type: "add-to-cart"; payload: { newItem: ProductDetail } }
     | { type: "increase-quantity"; payload: { id: ProductDetail["id"] } }
     | { type: "decrease-quantity"; payload: { id: ProductDetail["id"] } }
-    | { type: "remove-article"; payload: { id: ProductDetail["id"] } };
+    | { type: "remove-article"; payload: { id: ProductDetail["id"] } }
+    | { type: "set-option-delivery"; payload: { option: deliveryOptions } };
 
 export type CartState = {
     data: Products[];
     cart: CartItem[];
+    option: deliveryOptions;
 };
 
 const localStorageProduct = (): CartItem[] => {
@@ -19,6 +21,7 @@ const localStorageProduct = (): CartItem[] => {
 export const initialState: CartState = {
     data: [],
     cart: localStorageProduct(),
+    option: deliveryOptions.PICKUP_DELIVERY,
 };
 
 const MAX_QUANTITY = 5;
@@ -76,10 +79,18 @@ export const cartReducer = (state: CartState = initialState, action: CartActions
             cart: updateCart,
         };
     }
+
     if (action.type === "remove-article") {
         return {
             ...state,
             cart: state.cart.filter((item) => item.id !== action.payload.id),
+        };
+    }
+
+    if (action.type === "set-option-delivery") {
+        return {
+            ...state,
+            option: action.payload.option,
         };
     }
 

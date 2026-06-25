@@ -1,9 +1,11 @@
 import { useCart } from "@/hooks/useCart";
 import { formatPrice } from "@/utils/formatPrice";
 import { LucideCircleChevronDown, LucideCircleChevronUp, LucideShoppingCart } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 function CartView() {
     const { state, dispatch, totalProducts, totalIVA, total } = useCart();
+    const navigate = useNavigate();
 
     const numOfArticles = state.cart.reduce((total, item) => item.quantity + total, 0);
 
@@ -110,8 +112,9 @@ function CartView() {
                         <button
                             className="p-2 rounded-xl bg-[#202940] cursor-pointer uppercase font-bold text-[#FBFBFB]"
                             type="button"
+                            onClick={() => navigate("/products/delivery")}
                         >
-                            Comprar
+                            Continuar compra
                         </button>
                     </div>
                 </div>
