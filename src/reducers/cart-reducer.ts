@@ -5,12 +5,17 @@ export type CartActions =
     | { type: "increase-quantity"; payload: { id: ProductDetail["id"] } }
     | { type: "decrease-quantity"; payload: { id: ProductDetail["id"] } }
     | { type: "remove-article"; payload: { id: ProductDetail["id"] } }
-    | { type: "set-option-delivery"; payload: { option: deliveryOptions } };
+    | { type: "set-option-delivery"; payload: { option: deliveryOptions } }
+    | { type: "set-delivery-address"; payload: { address: string; coordinates: [number, number] } };
 
 export type CartState = {
     data: Products[];
     cart: CartItem[];
     option: deliveryOptions;
+    deliveryAddress: {
+        address: string;
+        coordinates: [number, number];
+    } | null;
 };
 
 const localStorageProduct = (): CartItem[] => {
@@ -22,6 +27,7 @@ export const initialState: CartState = {
     data: [],
     cart: localStorageProduct(),
     option: deliveryOptions.PICKUP_DELIVERY,
+    deliveryAddress: null,
 };
 
 const MAX_QUANTITY = 5;
@@ -91,6 +97,15 @@ export const cartReducer = (state: CartState = initialState, action: CartActions
         return {
             ...state,
             option: action.payload.option,
+        };
+    }
+
+    if (action.type === "set-delivery-address") {
+        return {
+            ...state,
+            deliveryAddress: {
+                address: action.payload,
+            },
         };
     }
 

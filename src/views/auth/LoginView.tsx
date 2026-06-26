@@ -5,13 +5,18 @@ import { loginUser } from "@/services/authService";
 import type { LoginRequest } from "@/types/authType";
 import { useMutation } from "@tanstack/react-query";
 import { LucideKeyRound } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 function LoginView() {
+    const [bgClass, setBgClass] = useState("text-[#F3E4C9]");
     const navigate = useNavigate();
     const { login } = useAuth();
+    const location = useLocation();
+
+    const isCommingFromCart = location.state.from === "/products/cart";
 
     const initialValues: LoginRequest = {
         email: "",
@@ -35,7 +40,11 @@ function LoginView() {
                 await login(data.token, data.roles);
                 toast.success("Inicio de sesión exitoso");
                 reset();
-                navigate("/");
+                if (isCommingFromCart) {
+                    navigate("/products/delivery");
+                } else {
+                    navigate("/");
+                }
             }
         },
     });
@@ -44,11 +53,30 @@ function LoginView() {
         mutate(formData);
     };
 
+    useEffect(() => {
+        if (isCommingFromCart) {
+            const timer = setTimeout(() => {
+                setBgClass("underline text-amber-300 rounded-md scale-105 transition-all duration-500");
+            }, 500);
+
+            return () => clearTimeout(timer);
+        }
+    }, [isCommingFromCart]);
+
     return (
         <>
-            <div className="flex gap-2 justify-center mb-10 items-center">
-                <LucideKeyRound size={48} />
-                <h3 className="text-4xl font-semibold">Inicia Sesión</h3>
+            <div className="mb-10">
+                <div className="flex gap-2 justify-center items-center">
+                    <LucideKeyRound size={48} />
+                    <h3 className="text-4xl font-semibold">Inicia Sesión</h3>
+                </div>
+                {isCommingFromCart && (
+                    <div className="flex justify-center">
+                        <h4 className={`font-bold text-xl mt-5 text-center inline-block ${bgClass}`}>
+                            Inicie sesión para continuar con la compra
+                        </h4>
+                    </div>
+                )}
             </div>
             <form
                 className="flex flex-col space-y-6 border rounded-xl p-4 bg-[#E6E6E6] text-[#202940]"

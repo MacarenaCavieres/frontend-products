@@ -9,5 +9,6 @@ interface AuthContextType {
     logout: () => void;
     roles: RoleList[];
     username: string | null;
+    token: string | null;
 }
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);

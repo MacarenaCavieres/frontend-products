@@ -1,15 +1,16 @@
 import ErrorsMessage from "@/components/ErrorsMessage";
 import { useCart } from "@/hooks/useCart";
+import { searchAddress } from "@/services/mapService";
+import type { GeoapifyFeature } from "@/types/mapType";
 import { deliveryOptions, type DeliveryForm } from "@/types/productType";
 import { LucideStore, LucideTruck } from "lucide-react";
-import { useForm, useWatch } from "react-hook-form";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
 import { MapContainer, TileLayer, Marker, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import icon from "leaflet/dist/images/marker-icon.png";
 import iconShadow from "leaflet/dist/images/marker-shadow.png";
-import { useEffect, useState } from "react";
-import { searchAddress } from "@/services/mapService";
 
 const DefaultIcon = L.icon({
     iconUrl: icon,
@@ -17,19 +18,22 @@ const DefaultIcon = L.icon({
     iconSize: L.point(25, 41),
     iconAnchor: [12, 41],
 });
+
 L.Marker.prototype.options.icon = DefaultIcon;
 
 function ChangeMapCenter({ center }: { center: [number, number] }) {
     const map = useMap();
+
     useEffect(() => {
         map.setView(center, 16);
     }, [center, map]);
+
     return null;
 }
 
 function DeliveryView() {
+    const [suggestions, setSuggestions] = useState<GeoapifyFeature[]>([]);
     const [coordinates, setCoordinates] = useState<[number, number]>([-33.4489, -70.6693]);
-
     const { state, dispatch } = useCart();
 
     const initialValues: DeliveryForm = {
@@ -37,30 +41,48 @@ function DeliveryView() {
     };
     const {
         register,
-        control,
+        setValue,
         formState: { errors },
-        handleSubmit,
-    } = useForm<DeliveryForm>({ defaultValues: initialValues });
-
-    const addressValue = useWatch({
-        control,
-        name: "address",
+    } = useForm<DeliveryForm>({
+        defaultValues: initialValues,
     });
 
-    const searchLocation = async () => {
-        if (!addressValue) return;
+    const searchLocation = (place: GeoapifyFeature) => {
+        const [lng, lat] = place.geometry.coordinates;
 
-        const result = await searchAddress(addressValue);
+        setCoordinates([lat, lng]);
 
-        if (!result.length) {
-            alert("No se encontró la dirección");
+        setValue("address", place.properties.formatted);
+
+        dispatch({
+            type: "set-delivery-address",
+            payload: {
+                address: place.properties.formatted,
+                coordinates: [lat, lng],
+            },
+        });
+
+        setSuggestions([]);
+    };
+
+    const handleAddressChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+        const value = event.target.value;
+
+        if (value.trim().length < 3) {
+            setSuggestions([]);
             return;
         }
 
-        const place = result[0];
-
-        setCoordinates([parseFloat(place.lat), parseFloat(place.lon)]);
+        try {
+            const result = await searchAddress(value);
+            setSuggestions(result);
+        } catch (error) {
+            console.error(error);
+            setSuggestions([]);
+        }
     };
+
+    console.log(state.deliveryAddress);
 
     return (
         <div>
@@ -105,7 +127,7 @@ function DeliveryView() {
                         </p>
                     </div>
                     {state.option === deliveryOptions.HOME_DELIVERY && (
-                        <form className="mt-10" onSubmit={handleSubmit(searchLocation)}>
+                        <form className="mt-10">
                             <div className="flex flex-col gap-2">
                                 <label htmlFor="address" className="font-semibold text-start">
                                     Dirección
@@ -123,25 +145,37 @@ function DeliveryView() {
                                             message:
                                                 "Dirección no válida (evita caracteres especiales como @, $, %, etc.)",
                                         },
+                                        onChange: handleAddressChange,
                                     })}
                                 />
-
                                 {errors.address && <ErrorsMessage>{errors.address.message}</ErrorsMessage>}
-
-                                <button type="submit" className="bg-blue-500 text-white px-4 py-2 rounded-lg">
-                                    Buscar dirección
-                                </button>
+                                {suggestions.length > 0 && (
+                                    <ul className="border border-gray-300 rounded-lg bg-[#F3E4C9] shadow mt-1 max-h-60 overflow-y-auto">
+                                        {suggestions.map((place) => (
+                                            <li
+                                                key={place.properties.place_id}
+                                                className="p-2 hover:bg-gray-100 cursor-pointer text-[#0A2947]"
+                                                onClick={() => {
+                                                    searchLocation(place);
+                                                }}
+                                            >
+                                                {place.properties.formatted}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
 
                                 <div className="w-full h-80 mt-4 rounded-xl overflow-hidden border border-gray-200 z-10">
                                     <MapContainer
                                         center={coordinates}
-                                        zoom={13}
+                                        zoom={16}
                                         style={{ height: "100%", width: "100%" }}
                                     >
                                         <TileLayer
                                             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                                            attribution='&copy; <a href="https://openstreetmap.org">OpenStreetMap</a> contributors'
+                                            attribution="&copy; OpenStreetMap contributors"
                                         />
+
                                         <Marker position={coordinates} />
 
                                         <ChangeMapCenter center={coordinates} />

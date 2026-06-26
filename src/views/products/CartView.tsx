@@ -1,3 +1,4 @@
+import { useAuth } from "@/hooks/useAuth";
 import { useCart } from "@/hooks/useCart";
 import { formatPrice } from "@/utils/formatPrice";
 import { LucideCircleChevronDown, LucideCircleChevronUp, LucideShoppingCart } from "lucide-react";
@@ -5,9 +6,18 @@ import { useNavigate } from "react-router-dom";
 
 function CartView() {
     const { state, dispatch, totalProducts, totalIVA, total } = useCart();
+    const { token } = useAuth();
     const navigate = useNavigate();
 
     const numOfArticles = state.cart.reduce((total, item) => item.quantity + total, 0);
+
+    const handleContinuePurchase = () => {
+        if (token) {
+            navigate("/products/delivery");
+        } else {
+            navigate("/auth/login", { state: { from: "/products/cart" } });
+        }
+    };
 
     return (
         <>
@@ -109,10 +119,11 @@ function CartView() {
                             <p>Total</p>
                             <p>{formatPrice(total)}</p>
                         </div>
+
                         <button
                             className="p-2 rounded-xl bg-[#202940] cursor-pointer uppercase font-bold text-[#FBFBFB]"
                             type="button"
-                            onClick={() => navigate("/products/delivery")}
+                            onClick={handleContinuePurchase}
                         >
                             Continuar compra
                         </button>

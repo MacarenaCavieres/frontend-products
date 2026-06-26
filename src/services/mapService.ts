@@ -1,13 +1,19 @@
-export async function searchAddress(query: string) {
+import type { GeoapifyResponse } from "@/types/mapType";
+
+const API_KEY = import.meta.env.VITE_GEOAPIFY_API_KEY;
+
+export async function searchAddress(address: string) {
     const response = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(
-            query,
-        )}&addressdetails=1&limit=5`,
+        `https://api.geoapify.com/v1/geocode/search?text=${encodeURIComponent(
+            address,
+        )}&filter=countrycode:cl&limit=1&apiKey=${API_KEY}`,
     );
 
     if (!response.ok) {
-        throw new Error("Error buscando dirección");
+        throw new Error("Error al buscar la dirección");
     }
 
-    return response.json();
+    const data: GeoapifyResponse = await response.json();
+
+    return data.features;
 }

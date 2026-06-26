@@ -58,9 +58,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const roles: RoleList[] = JSON.parse(localStorage.getItem("user_roles") ?? "[]");
     const username = localStorage.getItem("username");
+    const token = localStorage.getItem("auth_token");
 
     return (
-        <AuthContext.Provider value={{ user, loading, login, logout, roles, username }}>
+        <AuthContext.Provider value={{ user, loading, login, logout, roles, username, token }}>
             {children}
         </AuthContext.Provider>
     );
