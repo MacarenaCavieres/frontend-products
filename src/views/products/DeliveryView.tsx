@@ -11,6 +11,8 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import icon from "leaflet/dist/images/marker-icon.png";
 import iconShadow from "leaflet/dist/images/marker-shadow.png";
+import { toast } from "react-toastify";
+import PaymentSummary from "@/components/product/PaymentSummary";
 
 const DefaultIcon = L.icon({
     iconUrl: icon,
@@ -62,6 +64,8 @@ function DeliveryView() {
             },
         });
 
+        toast.success("Dirección agregada con éxito");
+
         setSuggestions([]);
     };
 
@@ -82,110 +86,120 @@ function DeliveryView() {
         }
     };
 
-    console.log(state.deliveryAddress);
+    const handleContinuePurchase = () => {};
 
     return (
-        <div>
-            <h6 className="text-2xl my-10">Elige como quieres recibir tu producto</h6>
+        <div className="grid grid-cols-12 gap-5">
+            <div className="col-span-8">
+                <h6 className="text-2xl my-10">Elige como quieres recibir tu producto</h6>
 
-            <div className="flex flex-col gap-5">
-                <button
-                    type="button"
-                    className=" border rounded-xl p-5 cursor-pointer w-full"
-                    onClick={() =>
-                        dispatch({ type: "set-option-delivery", payload: { option: deliveryOptions.PICKUP_DELIVERY } })
-                    }
-                >
-                    <div className="flex gap-2">
-                        <p className=" font-semibold flex gap-4 items-center  select-none">
-                            <LucideStore size={20} />
-                            <span>Retiro en tienda</span>
-                        </p>
-                    </div>
-                    {state.option === deliveryOptions.PICKUP_DELIVERY && (
-                        <div className="flex items-center gap-6 mt-10">
-                            <img src="/location.png" alt="Ubicación sucursal" className="max-w-96 rounded-2xl" />
-                            <h5 className="flex flex-col">
-                                Dirección de la sucursal{" "}
-                                <span className="font-semibold">
-                                    Av. Libertador Bernardo O'Higgins (Alameda) a la altura de Amunátegui y Teatinos
-                                </span>
-                            </h5>
+                <div className="flex flex-col gap-5">
+                    <button
+                        type="button"
+                        className=" border rounded-xl p-5 cursor-pointer w-full"
+                        onClick={() =>
+                            dispatch({
+                                type: "set-option-delivery",
+                                payload: { option: deliveryOptions.PICKUP_DELIVERY },
+                            })
+                        }
+                    >
+                        <div className="flex gap-2">
+                            <p className=" font-semibold flex gap-4 items-center  select-none">
+                                <LucideStore size={20} />
+                                <span>Retiro en tienda</span>
+                            </p>
                         </div>
-                    )}
-                </button>
-                <div
-                    className="border rounded-xl p-5 cursor-pointer w-full"
-                    onClick={() =>
-                        dispatch({ type: "set-option-delivery", payload: { option: deliveryOptions.HOME_DELIVERY } })
-                    }
-                >
-                    <div className="flex gap-2">
-                        <p className="font-semibold flex gap-4 items-center select-none">
-                            <LucideTruck size={20} />
-                            <span>Envío a domicilio</span>
-                        </p>
-                    </div>
-                    {state.option === deliveryOptions.HOME_DELIVERY && (
-                        <form className="mt-10">
-                            <div className="flex flex-col gap-2">
-                                <label htmlFor="address" className="font-semibold text-start">
-                                    Dirección
-                                </label>
-                                <input
-                                    type="text"
-                                    placeholder="Ingrese la dirección de entrega"
-                                    id="address"
-                                    autoComplete="off"
-                                    className="border rounded-lg p-2 placeholder-[#607B8F]"
-                                    {...register("address", {
-                                        required: "La dirección es obligatoria",
-                                        pattern: {
-                                            value: /^[a-zA-Z0-9\s.,#°\-/áéíóúÁÉÍÓÚñÑ]+$/,
-                                            message:
-                                                "Dirección no válida (evita caracteres especiales como @, $, %, etc.)",
-                                        },
-                                        onChange: handleAddressChange,
-                                    })}
-                                />
-                                {errors.address && <ErrorsMessage>{errors.address.message}</ErrorsMessage>}
-                                {suggestions.length > 0 && (
-                                    <ul className="border border-gray-300 rounded-lg bg-[#F3E4C9] shadow mt-1 max-h-60 overflow-y-auto">
-                                        {suggestions.map((place) => (
-                                            <li
-                                                key={place.properties.place_id}
-                                                className="p-2 hover:bg-gray-100 cursor-pointer text-[#0A2947]"
-                                                onClick={() => {
-                                                    searchLocation(place);
-                                                }}
-                                            >
-                                                {place.properties.formatted}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                )}
-
-                                <div className="w-full h-80 mt-4 rounded-xl overflow-hidden border border-gray-200 z-10">
-                                    <MapContainer
-                                        center={coordinates}
-                                        zoom={16}
-                                        style={{ height: "100%", width: "100%" }}
-                                    >
-                                        <TileLayer
-                                            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                                            attribution="&copy; OpenStreetMap contributors"
-                                        />
-
-                                        <Marker position={coordinates} />
-
-                                        <ChangeMapCenter center={coordinates} />
-                                    </MapContainer>
-                                </div>
+                        {state.option === deliveryOptions.PICKUP_DELIVERY && (
+                            <div className="flex items-center gap-6 mt-10">
+                                <img src="/location.png" alt="Ubicación sucursal" className="max-w-96 rounded-2xl" />
+                                <h5 className="flex flex-col">
+                                    Dirección de la sucursal{" "}
+                                    <span className="font-semibold">
+                                        Av. Libertador Bernardo O'Higgins (Alameda) a la altura de Amunátegui y Teatinos
+                                    </span>
+                                </h5>
                             </div>
-                        </form>
-                    )}
+                        )}
+                    </button>
+                    <div
+                        className="border rounded-xl p-5 cursor-pointer w-full"
+                        onClick={() =>
+                            dispatch({
+                                type: "set-option-delivery",
+                                payload: { option: deliveryOptions.HOME_DELIVERY },
+                            })
+                        }
+                    >
+                        <div className="flex gap-2">
+                            <p className="font-semibold flex gap-4 items-center select-none">
+                                <LucideTruck size={20} />
+                                <span>Envío a domicilio</span>
+                            </p>
+                        </div>
+                        {state.option === deliveryOptions.HOME_DELIVERY && (
+                            <form className="mt-10">
+                                <div className="flex flex-col gap-2">
+                                    <label htmlFor="address" className="font-semibold text-start">
+                                        Dirección
+                                    </label>
+                                    <input
+                                        type="text"
+                                        placeholder="Ingrese la dirección de entrega"
+                                        id="address"
+                                        autoComplete="off"
+                                        className="border rounded-lg p-2 placeholder-[#607B8F]"
+                                        {...register("address", {
+                                            required: "La dirección es obligatoria",
+                                            pattern: {
+                                                value: /^[a-zA-Z0-9\s.,#°\-/áéíóúÁÉÍÓÚñÑ]+$/,
+                                                message:
+                                                    "Dirección no válida (evita caracteres especiales como @, $, %, etc.)",
+                                            },
+                                            onChange: handleAddressChange,
+                                        })}
+                                    />
+                                    {errors.address && <ErrorsMessage>{errors.address.message}</ErrorsMessage>}
+                                    {suggestions.length > 0 && (
+                                        <ul className="border border-gray-300 rounded-lg bg-[#F3E4C9] shadow mt-1 max-h-60 overflow-y-auto">
+                                            {suggestions.map((place) => (
+                                                <li
+                                                    key={place.properties.place_id}
+                                                    className="p-2 hover:bg-gray-100 cursor-pointer text-[#0A2947]"
+                                                    onClick={() => {
+                                                        searchLocation(place);
+                                                    }}
+                                                >
+                                                    {place.properties.formatted}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
+
+                                    <div className="w-full h-80 mt-4 rounded-xl overflow-hidden border border-gray-200 z-10">
+                                        <MapContainer
+                                            center={coordinates}
+                                            zoom={16}
+                                            style={{ height: "100%", width: "100%" }}
+                                        >
+                                            <TileLayer
+                                                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                                                attribution="&copy; OpenStreetMap contributors"
+                                            />
+
+                                            <Marker position={coordinates} />
+
+                                            <ChangeMapCenter center={coordinates} />
+                                        </MapContainer>
+                                    </div>
+                                </div>
+                            </form>
+                        )}
+                    </div>
                 </div>
             </div>
+
+            <PaymentSummary handleContinuePurchase={handleContinuePurchase} />
         </div>
     );
 }
