@@ -16,7 +16,7 @@ function LoginView() {
     const { login } = useAuth();
     const location = useLocation();
 
-    const isCommingFromCart = location.state.from === "/products/cart";
+    const isCommingFromCart = location.state?.from === "/products/cart";
 
     const initialValues: LoginRequest = {
         email: "",

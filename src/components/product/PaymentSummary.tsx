@@ -9,7 +9,7 @@ type Props = {
 function PaymentSummary({ handleContinuePurchase }: Props) {
     const { pathname } = useLocation();
 
-    const { state, totalProducts, totalIVA, total } = useCart();
+    const { state, totalProducts, totalIVA, totalDelivery, total } = useCart();
 
     const numOfArticles = state.cart.reduce((total, item) => item.quantity + total, 0);
 
@@ -26,6 +26,12 @@ function PaymentSummary({ handleContinuePurchase }: Props) {
                 <p>IVA (19%)</p>
                 <p>{formatPrice(totalIVA)}</p>
             </div>
+            {pathname === "/products/delivery" && (
+                <div className="flex justify-between">
+                    <p>Entrega</p>
+                    <p>{formatPrice(totalDelivery)}</p>
+                </div>
+            )}
             <hr className="opacity-50" />
             <div className="flex justify-between">
                 <p>Total</p>

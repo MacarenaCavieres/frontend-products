@@ -6,6 +6,7 @@ export type CartContextProps = {
     dispatch: Dispatch<CartActions>;
     totalProducts: number;
     totalIVA: number;
+    totalDelivery: number;
     total: number;
 };
 

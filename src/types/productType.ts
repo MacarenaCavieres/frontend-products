@@ -12,7 +12,7 @@ export type ProductDetail = z.infer<typeof productDetailAPISchema>;
 export type CartItem = ProductDetail & { quantity: number };
 export type DeliveryForm = z.infer<typeof deliverySchema>;
 
-export enum deliveryOptions {
+export enum DeliveryOptions {
     HOME_DELIVERY = "HOME_DELIVERY",
     PICKUP_DELIVERY = "PICKUP_DELIVERY",
 }

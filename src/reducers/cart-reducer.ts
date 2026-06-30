@@ -1,17 +1,17 @@
-import { deliveryOptions, type CartItem, type ProductDetail, type Products } from "@/types/productType";
+import { DeliveryOptions, type CartItem, type ProductDetail, type Products } from "@/types/productType";
 
 export type CartActions =
     | { type: "add-to-cart"; payload: { newItem: ProductDetail } }
     | { type: "increase-quantity"; payload: { id: ProductDetail["id"] } }
     | { type: "decrease-quantity"; payload: { id: ProductDetail["id"] } }
     | { type: "remove-article"; payload: { id: ProductDetail["id"] } }
-    | { type: "set-option-delivery"; payload: { option: deliveryOptions } }
-    | { type: "set-delivery-address"; payload: { address: string; coordinates: [number, number] } };
+    | { type: "set-option-delivery"; payload: { option: DeliveryOptions } }
+    | { type: "set-delivery-address"; payload: { address: string; coordinates: [number, number] } | null };
 
 export type CartState = {
     data: Products[];
     cart: CartItem[];
-    option: deliveryOptions;
+    option: DeliveryOptions;
     deliveryAddress: {
         address: string;
         coordinates: [number, number];
@@ -26,7 +26,7 @@ const localStorageProduct = (): CartItem[] => {
 export const initialState: CartState = {
     data: [],
     cart: localStorageProduct(),
-    option: deliveryOptions.PICKUP_DELIVERY,
+    option: DeliveryOptions.PICKUP_DELIVERY,
     deliveryAddress: null,
 };
 
@@ -103,9 +103,7 @@ export const cartReducer = (state: CartState = initialState, action: CartActions
     if (action.type === "set-delivery-address") {
         return {
             ...state,
-            deliveryAddress: {
-                address: action.payload,
-            },
+            deliveryAddress: action.payload ? { ...action.payload } : null,
         };
     }
 

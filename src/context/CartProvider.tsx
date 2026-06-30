@@ -12,10 +12,12 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
     const totalIVA = totalProducts * 0.19;
 
-    const total = totalProducts + totalIVA;
+    const totalDelivery = useMemo(() => (state.deliveryAddress ? 3500 : 0), [state.deliveryAddress]);
+
+    const total = totalProducts + totalIVA + totalDelivery;
 
     return (
-        <CartContext.Provider value={{ state, dispatch, totalProducts, totalIVA, total }}>
+        <CartContext.Provider value={{ state, dispatch, totalProducts, totalIVA, totalDelivery, total }}>
             {children}
         </CartContext.Provider>
     );

@@ -14,6 +14,7 @@ import ForgotPasswordView from "@/views/auth/ForgotPasswordView";
 import ResetPasswordView from "@/views/auth/ResetPasswordView";
 import CartView from "@/views/products/CartView";
 import DeliveryView from "@/views/products/DeliveryView";
+import PaymentView from "@/views/products/PaymentView";
 
 function Router() {
     return (
@@ -25,6 +26,7 @@ function Router() {
                     <Route path="/products/:productId" element={<ProductDetailView />} />
                     <Route path="/products/cart" element={<CartView />} />
                     <Route path="/products/delivery" element={<DeliveryView />} />
+                    <Route path="/products/payment" element={<PaymentView />} />
 
                     <Route element={<ProtectedRoute allowedRoutes={[RoleList.ROLE_SUPERVISOR, RoleList.ROLE_ADMIN]} />}>
                         <Route path="/inventory" element={<InventoryView />} />
