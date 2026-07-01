@@ -1,0 +1,39 @@
+import z from "zod";
+
+export const productSummarySchema = z.object({
+    id: z.number(),
+    name: z.string(),
+    urlImage: z.string(),
+    brand: z.string(),
+    model: z.string(),
+});
+
+export const orderItemsSchema = z.array(
+    z.object({
+        id: z.number(),
+        quantity: z.number(),
+        priceAtPurchase: z.number(),
+        product: productSummarySchema,
+    }),
+);
+
+export const paymentResponseAPISchema = z.object({
+    id: z.number(),
+    amount: z.number(),
+    address: z.string(),
+    items: z.array(orderItemsSchema),
+});
+
+export const paymentsResponseAPISchema = z.array(paymentResponseAPISchema);
+
+export const productRequestSummarySchema = z.object({
+    productId: z.number(),
+    quantity: z.number(),
+    priceAtPurchase: z.number(),
+});
+
+export const paymentRequestSchema = z.object({
+    amount: z.number(),
+    address: z.string(),
+    items: z.array(productRequestSummarySchema),
+});

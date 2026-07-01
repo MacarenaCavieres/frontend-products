@@ -1,19 +1,14 @@
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { LucideCreditCard, LucideLock, LucideCalendar, LucideUser, LucideCheckCircle2 } from "lucide-react";
 import Spinner from "@/components/Spinner";
 import ErrorsMessage from "@/components/ErrorsMessage";
-
-type PaymentForm = {
-    cardNumber: string;
-    cardName: string;
-    expiryDate: string;
-    cvv: string;
-};
+import { useMutation } from "@tanstack/react-query";
+import { createPayment } from "@/services/paymentService";
+import type { PaymentForm, PaymentRequestAPI, ProductRequestSummary } from "@/types/paymentType";
+import { useCart } from "@/hooks/useCart";
 
 function PaymentView() {
-    const [isProcessing, setIsProcessing] = useState(false);
-    const [isSuccess, setIsSuccess] = useState(false);
+    const { state, total } = useCart();
 
     const {
         register,
@@ -28,28 +23,41 @@ function PaymentView() {
         },
     });
 
-    const onSubmitPayment = (formData: PaymentForm) => {
-        setIsProcessing(true);
+    const { mutate, isPending } = useMutation({
+        mutationFn: createPayment,
+    });
 
-        // Simulamos la llamada a una API de pago con un retraso de 2 segundos
-        setTimeout(() => {
-            setIsProcessing(false);
-            setIsSuccess(true);
-        }, 2000);
+    const handlePayment = () => {
+        const cart: ProductRequestSummary[] = state.cart.map((item) => {
+            return {
+                productId: item.id,
+                quantity: item.quantity,
+                priceAtPurchase: item.price,
+            };
+        });
+
+        const data: PaymentRequestAPI = {
+            amount: parseInt(total.toString()),
+            address: state.deliveryAddress?.address || "Retiro en sucursal",
+            items: cart,
+        };
+        console.log(data);
+
+        mutate(data);
     };
 
-    // Pantalla de éxito tras el pago simulado
-    if (isSuccess) {
-        return (
-            <div className="flex flex-col items-center justify-center p-10 text-center bg-emerald-50 border border-emerald-200 rounded-2xl max-w-md mx-auto my-10">
-                <LucideCheckCircle2 size={64} className="text-emerald-600 animate-bounce" />
-                <h3 className="text-2xl font-bold text-emerald-900 mt-4">¡Pago Exitoso!</h3>
-                <p className="text-emerald-700 mt-2">
-                    Tu simulación de compra se ha procesado correctamente. Gracias por completar el flujo.
-                </p>
-            </div>
-        );
-    }
+    // // Pantalla de éxito tras el pago simulado
+    // if (isSuccess) {
+    //     return (
+    //         <div className="flex flex-col items-center justify-center p-10 text-center bg-emerald-50 border border-emerald-200 rounded-2xl max-w-md mx-auto my-10">
+    //             <LucideCheckCircle2 size={64} className="text-emerald-600 animate-bounce" />
+    //             <h3 className="text-2xl font-bold text-emerald-900 mt-4">¡Pago Exitoso!</h3>
+    //             <p className="text-emerald-700 mt-2">
+    //                 Tu simulación de compra se ha procesado correctamente. Gracias por completar el flujo.
+    //             </p>
+    //         </div>
+    //     );
+    // }
 
     return (
         <div className="max-w-md mx-auto my-10 p-6 border rounded-2xl bg-[#D3D4C0] text-[#202940] shadow-sm mt-26">
@@ -58,7 +66,7 @@ function PaymentView() {
                 <h3 className="text-2xl font-semibold">Simular Pago con Tarjeta</h3>
             </div>
 
-            <form className="flex flex-col space-y-4" onSubmit={handleSubmit(onSubmitPayment)}>
+            <form className="flex flex-col space-y-4" onSubmit={handleSubmit(handlePayment)}>
                 <div className="flex flex-col gap-1">
                     <label htmlFor="cardName" className="font-semibold text-sm flex items-center gap-1">
                         <LucideUser size={16} /> Nombre en la tarjeta
@@ -141,9 +149,9 @@ function PaymentView() {
                 <button
                     type="submit"
                     className="p-3 rounded-xl bg-[#202940] text-[#E6E6E6] uppercase text-lg font-medium cursor-pointer mt-4 flex justify-center items-center gap-2 hover:bg-[#2d3a5a] transition-colors"
-                    disabled={isProcessing}
+                    disabled={isPending}
                 >
-                    {isProcessing ? (
+                    {isPending ? (
                         <>
                             <Spinner /> Procesando Pago...
                         </>
