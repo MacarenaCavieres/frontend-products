@@ -1,3 +1,4 @@
+import type { PaymentResponseAPI } from "@/types/paymentType";
 import { DeliveryOptions, type CartItem, type ProductDetail, type Products } from "@/types/productType";
 
 export type CartActions =
@@ -6,7 +7,10 @@ export type CartActions =
     | { type: "decrease-quantity"; payload: { id: ProductDetail["id"] } }
     | { type: "remove-article"; payload: { id: ProductDetail["id"] } }
     | { type: "set-option-delivery"; payload: { option: DeliveryOptions } }
-    | { type: "set-delivery-address"; payload: { address: string; coordinates: [number, number] } | null };
+    | { type: "set-delivery-address"; payload: { address: string; coordinates: [number, number] } | null }
+    | { type: "set-payment-summary"; payload: { payment: PaymentResponseAPI } }
+    | { type: "empty-cart" }
+    | { type: "clear-payment-summary" };
 
 export type CartState = {
     data: Products[];
@@ -16,6 +20,7 @@ export type CartState = {
         address: string;
         coordinates: [number, number];
     } | null;
+    paymentSummary: PaymentResponseAPI | null;
 };
 
 const localStorageProduct = (): CartItem[] => {
@@ -28,6 +33,7 @@ export const initialState: CartState = {
     cart: localStorageProduct(),
     option: DeliveryOptions.PICKUP_DELIVERY,
     deliveryAddress: null,
+    paymentSummary: null,
 };
 
 const MAX_QUANTITY = 5;
@@ -104,6 +110,28 @@ export const cartReducer = (state: CartState = initialState, action: CartActions
         return {
             ...state,
             deliveryAddress: action.payload ? { ...action.payload } : null,
+        };
+    }
+
+    if (action.type === "empty-cart") {
+        return {
+            ...state,
+            deliveryAddress: null,
+            cart: [],
+        };
+    }
+
+    if (action.type === "set-payment-summary") {
+        return {
+            ...state,
+            paymentSummary: action.payload.payment,
+        };
+    }
+
+    if (action.type === "clear-payment-summary") {
+        return {
+            ...state,
+            paymentSummary: null,
         };
     }
 

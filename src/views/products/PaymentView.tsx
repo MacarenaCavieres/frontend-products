@@ -1,14 +1,17 @@
 import { useForm } from "react-hook-form";
-import { LucideCreditCard, LucideLock, LucideCalendar, LucideUser, LucideCheckCircle2 } from "lucide-react";
+import { LucideCreditCard, LucideLock, LucideCalendar, LucideUser } from "lucide-react";
 import Spinner from "@/components/Spinner";
 import ErrorsMessage from "@/components/ErrorsMessage";
 import { useMutation } from "@tanstack/react-query";
 import { createPayment } from "@/services/paymentService";
 import type { PaymentForm, PaymentRequestAPI, ProductRequestSummary } from "@/types/paymentType";
 import { useCart } from "@/hooks/useCart";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 function PaymentView() {
-    const { state, total } = useCart();
+    const navigate = useNavigate();
+    const { state, total, dispatch } = useCart();
 
     const {
         register,
@@ -25,6 +28,22 @@ function PaymentView() {
 
     const { mutate, isPending } = useMutation({
         mutationFn: createPayment,
+        onError: (error) => {
+            toast.error("Ha habido un error al generar el pago; " + error.message);
+        },
+        onSuccess: (response) => {
+            toast.success("Pago generado correctamente");
+            if (response) {
+                dispatch({ type: "set-payment-summary", payload: { payment: response } });
+            }
+
+            dispatch({ type: "empty-cart" });
+
+            navigate("/payment-summary", {
+                state: { fromPayment: true },
+                replace: true,
+            });
+        },
     });
 
     const handlePayment = () => {
@@ -41,23 +60,9 @@ function PaymentView() {
             address: state.deliveryAddress?.address || "Retiro en sucursal",
             items: cart,
         };
-        console.log(data);
 
         mutate(data);
     };
-
-    // // Pantalla de éxito tras el pago simulado
-    // if (isSuccess) {
-    //     return (
-    //         <div className="flex flex-col items-center justify-center p-10 text-center bg-emerald-50 border border-emerald-200 rounded-2xl max-w-md mx-auto my-10">
-    //             <LucideCheckCircle2 size={64} className="text-emerald-600 animate-bounce" />
-    //             <h3 className="text-2xl font-bold text-emerald-900 mt-4">¡Pago Exitoso!</h3>
-    //             <p className="text-emerald-700 mt-2">
-    //                 Tu simulación de compra se ha procesado correctamente. Gracias por completar el flujo.
-    //             </p>
-    //         </div>
-    //     );
-    // }
 
     return (
         <div className="max-w-md mx-auto my-10 p-6 border rounded-2xl bg-[#D3D4C0] text-[#202940] shadow-sm mt-26">
@@ -153,7 +158,7 @@ function PaymentView() {
                 >
                     {isPending ? (
                         <>
-                            <Spinner /> Procesando Pago...
+                            <Spinner />
                         </>
                     ) : (
                         "Pagar Ahora"

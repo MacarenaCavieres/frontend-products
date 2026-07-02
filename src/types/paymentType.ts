@@ -1,4 +1,8 @@
-import type { paymentRequestSchema, productRequestSummarySchema } from "@/schemas/paymentSchema";
+import type {
+    paymentRequestSchema,
+    paymentResponseAPISchema,
+    productRequestSummarySchema,
+} from "@/schemas/paymentSchema";
 import type z from "zod";
 
 export type PaymentForm = {
@@ -9,4 +13,5 @@ export type PaymentForm = {
 };
 
 export type PaymentRequestAPI = z.infer<typeof paymentRequestSchema>;
+export type PaymentResponseAPI = z.infer<typeof paymentResponseAPISchema>;
 export type ProductRequestSummary = z.infer<typeof productRequestSummarySchema>;

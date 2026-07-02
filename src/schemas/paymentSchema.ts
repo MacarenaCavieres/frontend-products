@@ -8,19 +8,18 @@ export const productSummarySchema = z.object({
     model: z.string(),
 });
 
-export const orderItemsSchema = z.array(
-    z.object({
-        id: z.number(),
-        quantity: z.number(),
-        priceAtPurchase: z.number(),
-        product: productSummarySchema,
-    }),
-);
+export const orderItemsSchema = z.object({
+    id: z.number(),
+    quantity: z.number(),
+    priceAtPurchase: z.number(),
+    product: productSummarySchema,
+});
 
 export const paymentResponseAPISchema = z.object({
     id: z.number(),
     amount: z.number(),
     address: z.string(),
+    createdAt: z.iso.datetime(),
     items: z.array(orderItemsSchema),
 });
 
