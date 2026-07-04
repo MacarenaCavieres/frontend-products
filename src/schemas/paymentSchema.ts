@@ -23,6 +23,8 @@ export const paymentResponseAPISchema = z.object({
     items: z.array(orderItemsSchema),
 });
 
+export const paymentsSchema = z.array(paymentResponseAPISchema.omit({ items: true }));
+
 export const paymentsResponseAPISchema = z.array(paymentResponseAPISchema);
 
 export const productRequestSummarySchema = z.object({

@@ -87,36 +87,35 @@ function Header() {
                             </NavLink>
                         )
                     )}
-                    <div className="relative">
-                        <NavLink to="/products/cart" className={ulLiClass}>
-                            <LucideShoppingCart size={16} />
-                            <span className="relative">
-                                Carrito
-                                {numOfArticles > 0 && (
-                                    <span
-                                        className={`absolute top-1/5 -translate-y-1/2 right-0 flex h-5 w-5 items-center justify-center rounded-full bg-[#FF653F] text-[10px] font-bold text-white transition-transform ${triggerBounce ? "scale-125 duration-150" : "scale-100"}`}
-                                    >
-                                        {numOfArticles}
+                    {roles.includes(RoleList.ROLE_SUPERVISOR || roles.includes(RoleList.ROLE_ADMIN)) ? (
+                        <></>
+                    ) : (
+                        <>
+                            <div className="relative">
+                                <NavLink to="/products/cart" className={ulLiClass}>
+                                    <LucideShoppingCart size={16} />
+                                    <span className="relative">
+                                        Carrito
+                                        {numOfArticles > 0 && (
+                                            <span
+                                                className={`absolute top-1/5 -translate-y-1/2 right-0 flex h-5 w-5 items-center justify-center rounded-full bg-[#FF653F] text-[10px] font-bold text-white transition-transform ${triggerBounce ? "scale-125 duration-150" : "scale-100"}`}
+                                            >
+                                                {numOfArticles}
+                                            </span>
+                                        )}
                                     </span>
-                                )}
-                            </span>
-                        </NavLink>
-                    </div>
-                    <div className="relative">
-                        <NavLink to="/my-purchases" className={ulLiClass}>
-                            <LucideShoppingBag size={16} />
-                            <span className="relative pr-5">
-                                Mis Compras
-                                {numOfArticles > 0 && (
-                                    <span
-                                        className={`absolute top-1/5 -translate-y-1/2 right-0 flex h-5 w-5 items-center justify-center rounded-full bg-[#FF653F] text-[10px] font-bold text-white transition-transform ${triggerBounce ? "scale-125 duration-150" : "scale-100"}`}
-                                    >
-                                        {numOfArticles}
-                                    </span>
-                                )}
-                            </span>
-                        </NavLink>
-                    </div>
+                                </NavLink>
+                            </div>
+                            {username && (
+                                <div className="relative">
+                                    <NavLink to="/my-purchases" className={ulLiClass}>
+                                        <LucideShoppingBag size={16} />
+                                        <span className="relative pr-5">Mis Compras</span>
+                                    </NavLink>
+                                </div>
+                            )}
+                        </>
+                    )}
 
                     {username && (
                         <button
