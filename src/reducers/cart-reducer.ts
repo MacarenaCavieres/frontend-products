@@ -1,5 +1,5 @@
 import type { PaymentResponseAPI } from "@/types/paymentType";
-import { DeliveryOptions, type CartItem, type ProductDetail, type Products } from "@/types/productType";
+import { DeliveryOptions, type CartItem, type ProductDetail } from "@/types/productType";
 
 export type CartActions =
     | { type: "add-to-cart"; payload: { newItem: ProductDetail } }
@@ -13,7 +13,6 @@ export type CartActions =
     | { type: "clear-payment-summary" };
 
 export type CartState = {
-    data: Products[];
     cart: CartItem[];
     option: DeliveryOptions;
     deliveryAddress: {
@@ -29,7 +28,6 @@ const localStorageProduct = (): CartItem[] => {
 };
 
 export const initialState: CartState = {
-    data: [],
     cart: localStorageProduct(),
     option: DeliveryOptions.PICKUP_DELIVERY,
     deliveryAddress: null,
