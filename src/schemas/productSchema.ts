@@ -6,7 +6,7 @@ export const productDetailAPISchema = z.object({
     description: z.string(),
     urlImage: z.string(),
     price: z.number(),
-    quantity: z.number(),
+    stock: z.number(),
     brand: z.string(),
     model: z.string(),
     origin: z.string(),

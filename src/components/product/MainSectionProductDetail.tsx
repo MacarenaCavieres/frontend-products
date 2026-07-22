@@ -25,7 +25,7 @@ function MainSectionProductDetail({ data }: Props) {
                         <p className="font-2xl font-bold text-5xl">{formatPrice(data.price)}</p>
                         <div className="flex gap-6">
                             <p className="text-slate-400 font-semibold">ID: {data.id}</p>
-                            <p className="text-slate-400 font-semibold">Cantidad disponible: {data.quantity}</p>
+                            <p className="text-slate-400 font-semibold">Stock disponible: {data.stock}</p>
                         </div>
                         <div className="flex justify-between">
                             <p>Transferencia / Débito</p>

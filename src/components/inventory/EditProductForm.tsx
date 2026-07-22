@@ -71,7 +71,7 @@ function EditProductForm({ product, handleCloseModal, setIsEditMode }: Props) {
                     placeholder="Ingrese la cantidad del producto"
                     id="quantity"
                     className="border rounded p-2 placeholder-[#607B8F]"
-                    {...register("quantity", {
+                    {...register("stock", {
                         min: {
                             value: 0,
                             message: "La cantidad no puede ser menor a 0",
@@ -80,7 +80,7 @@ function EditProductForm({ product, handleCloseModal, setIsEditMode }: Props) {
                         validate: (value) => Number.isInteger(value) || "La cantidad debe ser un número entero",
                     })}
                 />
-                {errors.quantity && <ErrorsMessage>{errors.quantity.message}</ErrorsMessage>}
+                {errors.stock && <ErrorsMessage>{errors.stock.message}</ErrorsMessage>}
             </div>
             <div className="flex flex-col gap-2">
                 <label htmlFor="price" className="font-semibold">
