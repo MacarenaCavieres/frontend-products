@@ -1,6 +1,6 @@
 import { cartReducer, type CartActions, type CartState } from "@/reducers/cart-reducer";
-import type { PaymentResponseAPI } from "@/types/paymentType";
 import { DeliveryOptions, type CartItem } from "@/types/productType";
+import { buildPayment } from "../helpers/helper";
 
 describe("cart-reducer", () => {
     describe("add-to-cart", () => {
@@ -431,28 +431,4 @@ const buildProd = (): CartItem => {
         quantity: 1,
     };
     return prod;
-};
-
-const buildPayment = (): PaymentResponseAPI => {
-    const payment = {
-        id: 1,
-        amount: 18897,
-        address: "Alameda 12",
-        createdAt: "2026-07-22T22:19:00.000Z",
-        items: [
-            {
-                id: 1,
-                quantity: 1,
-                priceAtPurchase: 18897,
-                product: {
-                    id: 2,
-                    name: "Mouse",
-                    urlImage: "https://www.google.com/",
-                    brand: "Samsung",
-                    model: "YSZXFCDS345",
-                },
-            },
-        ],
-    };
-    return payment;
 };

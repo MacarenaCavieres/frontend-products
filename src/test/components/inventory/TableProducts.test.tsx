@@ -53,7 +53,7 @@ describe("TableProducts", () => {
         expect(screen.getByText("Cargando...")).toBeInTheDocument();
     });
 
-    it("Should call callback with the right id", async () => {
+    it("Should call the fn with the right id", async () => {
         mockedGetAllProducts.mockResolvedValue([buildProduct()]);
         const handleOpenModal = vi.fn();
 

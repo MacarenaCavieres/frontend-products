@@ -1,3 +1,6 @@
+import { RoleList } from "@/schemas/authSchema";
+import type { User } from "@/types/authType";
+import type { PaymentResponseAPI } from "@/types/paymentType";
 import type { ProductDetail } from "@/types/productType";
 
 export const buildProduct = (): ProductDetail => {
@@ -36,4 +39,56 @@ export const buildProdSec = (): ProductDetail => {
     };
 
     return prod;
+};
+
+export const buildUser = (): User => {
+    const user = {
+        id: 50,
+        name: "Karina",
+        lastname: "Cepeda",
+        email: "kari@mail.com",
+        roles: [RoleList.ROLE_USER],
+        createdAt: "2026-06-10 19:28:00",
+        updatedAt: "2026-06-10 19:28:00",
+    };
+
+    return user;
+};
+
+export const buildUserSec = (): User => {
+    const user = {
+        id: 83,
+        name: "Alexandra",
+        lastname: "Kruz",
+        email: "lexa@mail.com",
+        roles: [RoleList.ROLE_USER, RoleList.ROLE_ADMIN],
+        createdAt: "2026-06-10 19:58:00",
+        updatedAt: "2026-06-10 19:58:00",
+    };
+
+    return user;
+};
+
+export const buildPayment = (): PaymentResponseAPI => {
+    const payment = {
+        id: 1,
+        amount: 18897,
+        address: "Alameda 12",
+        createdAt: "2026-07-22T22:19:00.000Z",
+        items: [
+            {
+                id: 1,
+                quantity: 1,
+                priceAtPurchase: 18897,
+                product: {
+                    id: 2,
+                    name: "Mouse",
+                    urlImage: "https://www.google.com/",
+                    brand: "Samsung",
+                    model: "YSZXFCDS345",
+                },
+            },
+        ],
+    };
+    return payment;
 };

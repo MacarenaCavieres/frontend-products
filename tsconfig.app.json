@@ -21,7 +21,7 @@
             "@/context/*": ["./src/context/*"],
             "@/schemas/*": ["./src/schemas/*"],
             "@/reducers/*": ["./src/reducers/*"],
-            "@/helpers/*": ["./src/test/helpers/*"]
+            "@/test/*": ["./src/test/*"]
         },
 
         /* Bundler mode */
