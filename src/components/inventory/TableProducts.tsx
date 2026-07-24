@@ -8,7 +8,7 @@ type Props = {
     handleOpenModal: (id: ProductDetail["id"]) => void;
 };
 
-function Table({ handleOpenModal }: Props) {
+function TableProducts({ handleOpenModal }: Props) {
     const { data, isLoading, isError } = useQuery({
         queryKey: ["productsInventory"],
         queryFn: getAllProducts,
@@ -82,4 +82,4 @@ function Table({ handleOpenModal }: Props) {
             </div>
         );
 }
-export default Table;
+export default TableProducts;

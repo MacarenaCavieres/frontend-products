@@ -20,7 +20,8 @@
             "@/store/*": ["./src/store/*"],
             "@/context/*": ["./src/context/*"],
             "@/schemas/*": ["./src/schemas/*"],
-            "@/reducers/*": ["./src/reducers/*"]
+            "@/reducers/*": ["./src/reducers/*"],
+            "@/helpers/*": ["./src/test/helpers/*"]
         },
 
         /* Bundler mode */

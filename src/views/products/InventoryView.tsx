@@ -1,6 +1,6 @@
 import CreateProductForm from "@/components/inventory/CreateProductForm";
 import EditProductForm from "@/components/inventory/EditProductForm";
-import Table from "@/components/inventory/TableProducts";
+import TableProducts from "@/components/inventory/TableProducts";
 import Spinner from "@/components/Spinner";
 import { getProduct } from "@/services/productService";
 import type { ProductDetail } from "@/types/productType";
@@ -13,9 +13,7 @@ function InventoryView() {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isModalCreateOpen, setIsModalCreateOpen] = useState(false);
     const [isEditMode, setIsEditMode] = useState(false);
-    const [productId, setProductId] = useState<ProductDetail["id"] | null>(
-        null,
-    );
+    const [productId, setProductId] = useState<ProductDetail["id"] | null>(null);
 
     const { data, isLoading, isError } = useQuery({
         queryKey: ["productInventoryDetail"],
@@ -45,21 +43,15 @@ function InventoryView() {
                 Agregar Producto
             </button>
 
-            <Table handleOpenModal={handleOpenModal} />
+            <TableProducts handleOpenModal={handleOpenModal} />
 
-            {isModalCreateOpen && (
-                <CreateProductForm
-                    setIsModalCreateOpen={setIsModalCreateOpen}
-                />
-            )}
+            {isModalCreateOpen && <CreateProductForm setIsModalCreateOpen={setIsModalCreateOpen} />}
 
             {isModalOpen && (
                 <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 animate-fade-in">
                     <div className="bg-[#C4E2F5] p-6 rounded-xl max-w-4xl w-full shadow-2xl mx-4 max-h-10/12 overflow-auto">
                         <div className="flex justify-between items-center border-b pb-3 mb-4">
-                            <h3 className="text-2xl font-bold text-slate-800">
-                                Detalles del Producto
-                            </h3>
+                            <h3 className="text-2xl font-bold text-slate-800">Detalles del Producto</h3>
                             <button
                                 type="button"
                                 onClick={handleCloseModal}
@@ -80,17 +72,13 @@ function InventoryView() {
                                                 src={data?.urlImage}
                                                 alt={`${data?.name}`}
                                             />
-                                            <span className="font-bold text-slate-800">
-                                                URL imagen:{" "}
-                                            </span>
+                                            <span className="font-bold text-slate-800">URL imagen: </span>
                                             {data?.urlImage}
                                         </div>
                                         <div>
                                             <button
                                                 className="bg-slate-800 hover:bg-slate-900 text-white font-bold px-4 py-2 rounded-lg cursor-pointer transition-colors"
-                                                onClick={() =>
-                                                    setIsEditMode(true)
-                                                }
+                                                onClick={() => setIsEditMode(true)}
                                             >
                                                 Editar
                                             </button>
@@ -98,71 +86,40 @@ function InventoryView() {
                                     </div>
 
                                     <p>
-                                        <span className="font-bold text-slate-800">
-                                            ID:
-                                        </span>{" "}
-                                        {data?.id}
+                                        <span className="font-bold text-slate-800">ID:</span> {data?.id}
                                     </p>
                                     <p>
-                                        <span className="font-bold text-slate-800">
-                                            Cantidad:
-                                        </span>{" "}
-                                        {data?.quantity}
+                                        <span className="font-bold text-slate-800">Cantidad:</span> {data?.stock}
                                     </p>
                                     <p>
-                                        <span className="font-bold text-slate-800">
-                                            precio:
-                                        </span>{" "}
+                                        <span className="font-bold text-slate-800">precio:</span>{" "}
                                         {data?.price && formatPrice(data.price)}
                                     </p>
                                     <p>
-                                        <span className="font-bold text-slate-800">
-                                            Nombre:
-                                        </span>{" "}
-                                        {data?.name}
+                                        <span className="font-bold text-slate-800">Nombre:</span> {data?.name}
                                     </p>
                                     <p>
-                                        <span className="font-bold text-slate-800">
-                                            Marca:
-                                        </span>{" "}
-                                        {data?.brand}
+                                        <span className="font-bold text-slate-800">Marca:</span> {data?.brand}
                                     </p>
                                     <p>
-                                        <span className="font-bold text-slate-800">
-                                            Modelo:
-                                        </span>{" "}
-                                        {data?.model}
+                                        <span className="font-bold text-slate-800">Modelo:</span> {data?.model}
                                     </p>
                                     <p>
-                                        <span className="font-bold text-slate-800">
-                                            Origen:
-                                        </span>{" "}
-                                        {data?.origin}
+                                        <span className="font-bold text-slate-800">Origen:</span> {data?.origin}
                                     </p>
                                     <p>
-                                        <span className="font-bold text-slate-800">
-                                            Vida útil:
-                                        </span>{" "}
-                                        {data?.usefulLife}
+                                        <span className="font-bold text-slate-800">Vida útil:</span> {data?.usefulLife}
                                     </p>
                                     <p>
-                                        <span className="font-bold text-slate-800">
-                                            Creado:
-                                        </span>{" "}
-                                        {data?.createdAt &&
-                                            formatDateTime(data?.createdAt)}
+                                        <span className="font-bold text-slate-800">Creado:</span>{" "}
+                                        {data?.createdAt && formatDateTime(data?.createdAt)}
                                     </p>
                                     <p>
-                                        <span className="font-bold text-slate-800">
-                                            Actualizado:
-                                        </span>{" "}
-                                        {data?.updatedAt &&
-                                            formatDateTime(data?.updatedAt)}
+                                        <span className="font-bold text-slate-800">Actualizado:</span>{" "}
+                                        {data?.updatedAt && formatDateTime(data?.updatedAt)}
                                     </p>
                                     <p>
-                                        <span className="font-bold text-slate-800">
-                                            Descripción:
-                                        </span>{" "}
+                                        <span className="font-bold text-slate-800">Descripción:</span>{" "}
                                         {data?.description}
                                     </p>
                                 </div>

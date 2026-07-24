@@ -393,6 +393,7 @@ describe("cart-reducer", () => {
             });
         });
     });
+
     describe("clear-payment-summary", () => {
         it("Should store payment summary", () => {
             const state = {
@@ -411,47 +412,47 @@ describe("cart-reducer", () => {
             expect(result.paymentSummary).toBeNull();
         });
     });
-
-    const buildProd = (): CartItem => {
-        const prod = {
-            id: 1,
-            name: "Mouse",
-            description: "El mejor mouse, el mas liviano de todo el mercado",
-            urlImage: "https://www.google.com/",
-            price: 45990,
-            stock: 5,
-            brand: "Samsung",
-            model: "SX50",
-            origin: "China",
-            usefulLife: "5 años",
-            createdAt: "2026-06-10 19:28:00",
-            updatedAt: "2026-06-10 19:28:00",
-            quantity: 1,
-        };
-        return prod;
-    };
-
-    const buildPayment = (): PaymentResponseAPI => {
-        const payment = {
-            id: 1,
-            amount: 18897,
-            address: "Alameda 12",
-            createdAt: "2026-07-22T22:19:00.000Z",
-            items: [
-                {
-                    id: 1,
-                    quantity: 1,
-                    priceAtPurchase: 18897,
-                    product: {
-                        id: 2,
-                        name: "Mouse",
-                        urlImage: "https://www.google.com/",
-                        brand: "Samsung",
-                        model: "YSZXFCDS345",
-                    },
-                },
-            ],
-        };
-        return payment;
-    };
 });
+
+const buildProd = (): CartItem => {
+    const prod = {
+        id: 1,
+        name: "Mouse",
+        description: "El mejor mouse, el mas liviano de todo el mercado",
+        urlImage: "https://www.google.com/",
+        price: 45990,
+        stock: 5,
+        brand: "Samsung",
+        model: "SX50",
+        origin: "China",
+        usefulLife: "5 años",
+        createdAt: "2026-06-10 19:28:00",
+        updatedAt: "2026-06-10 19:28:00",
+        quantity: 1,
+    };
+    return prod;
+};
+
+const buildPayment = (): PaymentResponseAPI => {
+    const payment = {
+        id: 1,
+        amount: 18897,
+        address: "Alameda 12",
+        createdAt: "2026-07-22T22:19:00.000Z",
+        items: [
+            {
+                id: 1,
+                quantity: 1,
+                priceAtPurchase: 18897,
+                product: {
+                    id: 2,
+                    name: "Mouse",
+                    urlImage: "https://www.google.com/",
+                    brand: "Samsung",
+                    model: "YSZXFCDS345",
+                },
+            },
+        ],
+    };
+    return payment;
+};
