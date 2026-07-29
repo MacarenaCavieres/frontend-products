@@ -1,7 +1,45 @@
 import { RoleList } from "@/schemas/authSchema";
 import type { User } from "@/types/authType";
 import type { PaymentResponseAPI } from "@/types/paymentType";
-import type { ProductDetail } from "@/types/productType";
+import type { CartItem, ProductDetail } from "@/types/productType";
+
+export const buildProdCartItem = (): CartItem => {
+    const prod = {
+        id: 1,
+        name: "Mouse",
+        description: "El mejor mouse, el mas liviano de todo el mercado",
+        urlImage: "https://www.google.com/",
+        price: 45990,
+        stock: 5,
+        brand: "Samsung",
+        model: "SX50",
+        origin: "China",
+        usefulLife: "5 años",
+        createdAt: "2026-06-10 19:28:00",
+        updatedAt: "2026-06-10 19:28:00",
+        quantity: 1,
+    };
+    return prod;
+};
+
+export const buildProdCartItem2 = (): CartItem => {
+    const prod = {
+        id: 534,
+        name: "Teclado",
+        description: "El mejor teclado, el mas cremoso del mercado",
+        urlImage: "https://www.github.com/",
+        price: 75990,
+        stock: 5,
+        brand: "Red dragon",
+        model: "TYU60",
+        origin: "Vietnam",
+        usefulLife: "3 años",
+        createdAt: "2026-06-10 19:28:00",
+        updatedAt: "2026-06-10 19:28:00",
+        quantity: 1,
+    };
+    return prod;
+};
 
 export const buildProduct = (): ProductDetail => {
     const prod = {

@@ -1,6 +1,6 @@
 import { cartReducer, type CartActions, type CartState } from "@/reducers/cart-reducer";
-import { DeliveryOptions, type CartItem } from "@/types/productType";
-import { buildPayment } from "../helpers/helper";
+import { DeliveryOptions } from "@/types/productType";
+import { buildPayment, buildProdCartItem } from "../helpers/helper";
 
 describe("cart-reducer", () => {
     describe("add-to-cart", () => {
@@ -15,7 +15,7 @@ describe("cart-reducer", () => {
             const action: CartActions = {
                 type: "add-to-cart" as const,
                 payload: {
-                    newItem: buildProd(),
+                    newItem: buildProdCartItem(),
                 },
             };
 
@@ -27,7 +27,7 @@ describe("cart-reducer", () => {
 
         it("Should increase quantity when product already exists", () => {
             const state = {
-                cart: [buildProd()],
+                cart: [buildProdCartItem()],
                 option: DeliveryOptions.HOME_DELIVERY,
                 deliveryAddress: null,
                 paymentSummary: null,
@@ -36,7 +36,7 @@ describe("cart-reducer", () => {
             const action: CartActions = {
                 type: "add-to-cart" as const,
                 payload: {
-                    newItem: buildProd(),
+                    newItem: buildProdCartItem(),
                 },
             };
 
@@ -47,7 +47,7 @@ describe("cart-reducer", () => {
         });
 
         it("Should not increase quantity above MAX_QUANTITY", () => {
-            const prod = buildProd();
+            const prod = buildProdCartItem();
             prod.quantity = 5;
             const state = {
                 cart: [prod],
@@ -59,7 +59,7 @@ describe("cart-reducer", () => {
             const action: CartActions = {
                 type: "add-to-cart" as const,
                 payload: {
-                    newItem: buildProd(),
+                    newItem: buildProdCartItem(),
                 },
             };
 
@@ -72,7 +72,7 @@ describe("cart-reducer", () => {
 
     describe("increase-quantity", () => {
         it("Should increase quantity by one", () => {
-            const prod = buildProd();
+            const prod = buildProdCartItem();
             prod.quantity = 2;
             const state = {
                 cart: [prod],
@@ -95,7 +95,7 @@ describe("cart-reducer", () => {
         });
 
         it("Should not increase quantity when maximum is reached", () => {
-            const prod = buildProd();
+            const prod = buildProdCartItem();
             prod.quantity = 5;
             const state = {
                 cart: [prod],
@@ -120,7 +120,7 @@ describe("cart-reducer", () => {
 
     describe("decrease-quantity", () => {
         it("Should decrease quantity by one", () => {
-            const prod = buildProd();
+            const prod = buildProdCartItem();
             prod.quantity = 3;
             const state = {
                 cart: [prod],
@@ -144,7 +144,7 @@ describe("cart-reducer", () => {
 
         it("Should not decrease quantity below minimum", () => {
             const state = {
-                cart: [buildProd()],
+                cart: [buildProdCartItem()],
                 option: DeliveryOptions.HOME_DELIVERY,
                 deliveryAddress: null,
                 paymentSummary: null,
@@ -166,13 +166,13 @@ describe("cart-reducer", () => {
 
     describe("remove-article", () => {
         it("Should remove the selected product", () => {
-            const prod = buildProd();
+            const prod = buildProdCartItem();
             prod.id = 2;
-            const prod2 = buildProd();
+            const prod2 = buildProdCartItem();
             prod2.id = 3;
 
             const state = {
-                cart: [buildProd(), prod, prod2],
+                cart: [buildProdCartItem(), prod, prod2],
                 option: DeliveryOptions.HOME_DELIVERY,
                 deliveryAddress: null,
                 paymentSummary: null,
@@ -206,13 +206,13 @@ describe("cart-reducer", () => {
         });
 
         it("Should not modify cart when product does not exist", () => {
-            const prod = buildProd();
+            const prod = buildProdCartItem();
             prod.id = 2;
-            const prod2 = buildProd();
+            const prod2 = buildProdCartItem();
             prod2.id = 3;
 
             const state = {
-                cart: [buildProd(), prod, prod2],
+                cart: [buildProdCartItem(), prod, prod2],
                 option: DeliveryOptions.HOME_DELIVERY,
                 deliveryAddress: null,
                 paymentSummary: null,
@@ -234,7 +234,7 @@ describe("cart-reducer", () => {
     describe("set-option-delivery", () => {
         it("Should change delivery option", () => {
             const state = {
-                cart: [buildProd()],
+                cart: [buildProdCartItem()],
                 option: DeliveryOptions.HOME_DELIVERY,
                 deliveryAddress: null,
                 paymentSummary: null,
@@ -256,7 +256,7 @@ describe("cart-reducer", () => {
     describe("set-delivery-address", () => {
         it("Should store delivery address", () => {
             const state = {
-                cart: [buildProd()],
+                cart: [buildProdCartItem()],
                 option: DeliveryOptions.HOME_DELIVERY,
                 deliveryAddress: null,
                 paymentSummary: null,
@@ -279,7 +279,7 @@ describe("cart-reducer", () => {
 
         it("Should clear delivery address when payload is null", () => {
             const state: CartState = {
-                cart: [buildProd()],
+                cart: [buildProdCartItem()],
                 option: DeliveryOptions.HOME_DELIVERY,
                 deliveryAddress: {
                     address: "Providencia 123",
@@ -302,7 +302,7 @@ describe("cart-reducer", () => {
     describe("empty-cart", () => {
         it("Should empty the cart", () => {
             const state = {
-                cart: [buildProd()],
+                cart: [buildProdCartItem()],
                 option: DeliveryOptions.HOME_DELIVERY,
                 deliveryAddress: null,
                 paymentSummary: null,
@@ -334,7 +334,7 @@ describe("cart-reducer", () => {
 
         it("Should clear delivery address", () => {
             const state: CartState = {
-                cart: [buildProd()],
+                cart: [buildProdCartItem()],
                 option: DeliveryOptions.HOME_DELIVERY,
                 deliveryAddress: {
                     address: "Providencia 123",
@@ -356,7 +356,7 @@ describe("cart-reducer", () => {
     describe("set-payment-summary", () => {
         it("Should store payment summary", () => {
             const state = {
-                cart: [buildProd()],
+                cart: [buildProdCartItem()],
                 option: DeliveryOptions.HOME_DELIVERY,
                 deliveryAddress: null,
                 paymentSummary: null,
@@ -397,7 +397,7 @@ describe("cart-reducer", () => {
     describe("clear-payment-summary", () => {
         it("Should store payment summary", () => {
             const state = {
-                cart: [buildProd()],
+                cart: [buildProdCartItem()],
                 option: DeliveryOptions.HOME_DELIVERY,
                 deliveryAddress: null,
                 paymentSummary: buildPayment(),
@@ -413,22 +413,3 @@ describe("cart-reducer", () => {
         });
     });
 });
-
-const buildProd = (): CartItem => {
-    const prod = {
-        id: 1,
-        name: "Mouse",
-        description: "El mejor mouse, el mas liviano de todo el mercado",
-        urlImage: "https://www.google.com/",
-        price: 45990,
-        stock: 5,
-        brand: "Samsung",
-        model: "SX50",
-        origin: "China",
-        usefulLife: "5 años",
-        createdAt: "2026-06-10 19:28:00",
-        updatedAt: "2026-06-10 19:28:00",
-        quantity: 1,
-    };
-    return prod;
-};

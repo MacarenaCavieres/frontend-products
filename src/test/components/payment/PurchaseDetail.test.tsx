@@ -90,4 +90,20 @@ describe("PurchaseDetail", () => {
         const expectedParams = new URLSearchParams();
         expect(mockSetSearchParams).toHaveBeenCalledWith(expectedParams);
     });
+
+    it("Should show 'Hubo un error...'", async () => {
+        mockedPayment.mockRejectedValue(new Error("Backend error"));
+
+        renderComponent();
+
+        expect(await screen.findByText("Hubo un error...")).toBeInTheDocument();
+    });
+
+    it("Should show 'Cargando...'", () => {
+        mockedPayment.mockImplementation(() => new Promise(() => {}));
+
+        renderComponent();
+
+        expect(screen.getByText("Cargando...")).toBeInTheDocument();
+    });
 });

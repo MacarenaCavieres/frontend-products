@@ -164,7 +164,7 @@ function CreateProductForm({ setIsModalCreateOpen }: Props) {
                                 {...register("brand", {
                                     pattern: {
                                         value: /^[a-zA-Z0-9áéíóúüñÁÉÍÓÚÜÑ\s.,()_/\-"'%+*]+$/,
-                                        message: "El nombre contiene caracteres no permitidos (evite usar < o >)",
+                                        message: "La marca contiene caracteres no permitidos (evite usar < o >)",
                                     },
                                 })}
                             />
@@ -182,7 +182,7 @@ function CreateProductForm({ setIsModalCreateOpen }: Props) {
                                 {...register("model", {
                                     pattern: {
                                         value: /^[a-zA-Z0-9áéíóúüñÁÉÍÓÚÜÑ\s.,()_/\-"'%+*]+$/,
-                                        message: "El nombre contiene caracteres no permitidos (evite usar < o >)",
+                                        message: "El modelo contiene caracteres no permitidos (evite usar < o >)",
                                     },
                                 })}
                             />
@@ -194,13 +194,13 @@ function CreateProductForm({ setIsModalCreateOpen }: Props) {
                             </label>
                             <input
                                 type="text"
-                                placeholder="Ingrese el modelo del producto"
+                                placeholder="Ingrese el origen del producto"
                                 id="origin"
                                 className="border rounded p-2 placeholder-[#607B8F]"
                                 {...register("origin", {
                                     pattern: {
                                         value: /^[a-zA-Z0-9áéíóúüñÁÉÍÓÚÜÑ\s.,()_/\-"'%+*]+$/,
-                                        message: "El nombre contiene caracteres no permitidos (evite usar < o >)",
+                                        message: "El origen contiene caracteres no permitidos (evite usar < o >)",
                                     },
                                 })}
                             />
@@ -230,7 +230,7 @@ function CreateProductForm({ setIsModalCreateOpen }: Props) {
                                 Descripción
                             </label>
                             <textarea
-                                placeholder="Ingrese la vida útil del producto"
+                                placeholder="Ingrese la descripción del producto"
                                 id="description"
                                 className="border rounded p-2 placeholder-[#607B8F]"
                                 rows={6}
