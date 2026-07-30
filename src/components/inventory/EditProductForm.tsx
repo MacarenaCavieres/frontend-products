@@ -63,13 +63,13 @@ function EditProductForm({ product, handleCloseModal, setIsEditMode }: Props) {
                 {errors.urlImage && <ErrorsMessage>{errors.urlImage.message}</ErrorsMessage>}
             </div>
             <div className="flex flex-col gap-2">
-                <label htmlFor="quantity" className="font-semibold">
-                    Cantidad
+                <label htmlFor="stock" className="font-semibold">
+                    Stock
                 </label>
                 <input
                     type="number"
                     placeholder="Ingrese la cantidad del producto"
-                    id="quantity"
+                    id="stock"
                     className="border rounded p-2 placeholder-[#607B8F]"
                     {...register("stock", {
                         min: {
