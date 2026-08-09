@@ -87,7 +87,7 @@ function Header() {
                             </NavLink>
                         )
                     )}
-                    {roles.includes(RoleList.ROLE_SUPERVISOR || roles.includes(RoleList.ROLE_ADMIN)) ? (
+                    {roles.includes(RoleList.ROLE_SUPERVISOR) || roles.includes(RoleList.ROLE_ADMIN) ? (
                         <></>
                     ) : (
                         <>

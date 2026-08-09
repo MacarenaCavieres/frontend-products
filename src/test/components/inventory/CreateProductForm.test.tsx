@@ -292,10 +292,8 @@ describe("CreateProductForm", () => {
             expect(toast.error).toHaveBeenCalledWith("Producto no se pudo crear; El código de modelo ya existe");
         });
 
-        //  Validamos que el modal NO se haya cerrado
         expect(setIsModalCreateOpen).not.toHaveBeenCalled();
 
-        //  Validamos que los datos del formulario se preserven intactos (no hubo reset)
         expect(urlInput).toHaveValue("https://imagenes.com");
         expect(stockInput).toHaveValue(10);
         expect(priceInput).toHaveValue(15000);
