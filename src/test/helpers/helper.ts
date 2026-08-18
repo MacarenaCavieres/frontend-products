@@ -1,7 +1,7 @@
 import { RoleList } from "@/schemas/authSchema";
 import type { User } from "@/types/authType";
 import type { PaymentResponseAPI } from "@/types/paymentType";
-import type { CartItem, ProductDetail } from "@/types/productType";
+import type { CartItem, DraftProduct, ProductDetail } from "@/types/productType";
 
 export const buildProdCartItem = (): CartItem => {
     const prod = {
@@ -79,6 +79,22 @@ export const buildProdSec = (): ProductDetail => {
     return prod;
 };
 
+export const buildDraftProduct = (): DraftProduct => {
+    const prod = {
+        name: "Teclado Mecánico",
+        description: "Teclado RGB Switch Blue",
+        urlImage: "https://example.com/teclado.jpg",
+        price: 15000,
+        stock: 10,
+        brand: "Keychron",
+        model: "K2",
+        origin: "China",
+        usefulLife: "5 años",
+    };
+
+    return prod;
+};
+
 export const buildUser = (): User => {
     const user = {
         id: 50,
@@ -86,8 +102,8 @@ export const buildUser = (): User => {
         lastname: "Cepeda",
         email: "kari@mail.com",
         roles: [RoleList.ROLE_USER],
-        createdAt: "2026-06-10 19:28:00",
-        updatedAt: "2026-06-10 19:28:00",
+        createdAt: "2026-06-10T19:28:00.000Z",
+        updatedAt: "2026-06-10T19:28:00.000Z",
     };
 
     return user;
