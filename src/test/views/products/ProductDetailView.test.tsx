@@ -11,10 +11,14 @@ vi.mock("@tanstack/react-query", () => ({
     useQuery: vi.fn(),
 }));
 
-vi.mock("react-router-dom", () => ({
-    useParams: vi.fn(),
-    Navigate: vi.fn(() => <div data-testid="navigate-404">Redirected to 404</div>),
-}));
+vi.mock("react-router-dom", async () => {
+    const actual = await vi.importActual<typeof import("react-router-dom")>("react-router-dom");
+    return {
+        ...actual,
+        useParams: vi.fn(),
+        Navigate: ({ to }: { to: string }) => <div data-testid="navigate-redirect">{to}</div>,
+    };
+});
 
 vi.mock("@/services/productService", () => ({
     getProduct: vi.fn(),
@@ -29,15 +33,6 @@ vi.mock("@/components/product/SpecificationProductDetail", () => ({
         <div data-testid="specification-section">Specifications: {data.name}</div>
     ),
 }));
-
-vi.mock("react-router-dom", async () => {
-    const actual = await vi.importActual<typeof import("react-router-dom")>("react-router-dom");
-    return {
-        ...actual,
-        useParams: vi.fn(),
-        Navigate: ({ to }: { to: string }) => <div data-testid="navigate-redirect">{to}</div>,
-    };
-});
 
 type GetProductQueryResult = UseQueryResult<ProductDetail, Error>;
 

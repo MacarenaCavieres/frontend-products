@@ -57,6 +57,26 @@ describe("Auth Service", () => {
 
             await expect(registerUser(mockDraftUser)).rejects.toThrow("El email ya está registrado");
         });
+
+        it("should return undefined when the error is not an Axios error", async () => {
+            vi.mocked(api.post).mockRejectedValueOnce(new Error("Error cualquiera"));
+
+            const result = await registerUser(mockDraftUser);
+
+            expect(result).toBeUndefined();
+        });
+
+        it("should return undefined when Axios error has no response", async () => {
+            const axiosError = {
+                isAxiosError: true,
+            };
+
+            vi.mocked(api.post).mockRejectedValueOnce(axiosError);
+
+            const result = await registerUser(mockDraftUser);
+
+            expect(result).toBeUndefined();
+        });
     });
 
     describe("loginUser", () => {
@@ -99,6 +119,26 @@ describe("Auth Service", () => {
 
             await expect(loginUser(mockLoginData)).rejects.toThrow("Error desconocido en el servidor");
         });
+
+        it("should return undefined when the error is not an Axios error", async () => {
+            vi.mocked(api.post).mockRejectedValueOnce(new Error("Error cualquiera"));
+
+            const result = await loginUser(mockLoginData);
+
+            expect(result).toBeUndefined();
+        });
+
+        it("should return undefined when Axios error has no response", async () => {
+            const axiosError = {
+                isAxiosError: true,
+            };
+
+            vi.mocked(api.post).mockRejectedValueOnce(axiosError);
+
+            const result = await loginUser(mockLoginData);
+
+            expect(result).toBeUndefined();
+        });
     });
 
     describe("getUser", () => {
@@ -120,6 +160,26 @@ describe("Auth Service", () => {
             expect(api.get).toHaveBeenCalledWith("/auth/user");
             expect(result).toEqual(mockUserData);
         });
+
+        it("should return undefined when the error is not an Axios error", async () => {
+            vi.mocked(api.get).mockRejectedValueOnce(new Error("Error cualquiera"));
+
+            const result = await getUser();
+
+            expect(result).toBeUndefined();
+        });
+
+        it("should return undefined when Axios error has no response", async () => {
+            const axiosError = {
+                isAxiosError: true,
+            };
+
+            vi.mocked(api.get).mockRejectedValueOnce(axiosError);
+
+            const result = await getUser();
+
+            expect(result).toBeUndefined();
+        });
     });
 
     describe("forgotPassword", () => {
@@ -131,6 +191,26 @@ describe("Auth Service", () => {
             await forgotPassword(mockData);
 
             expect(api.post).toHaveBeenCalledWith("/auth/forgot-password", mockData);
+        });
+
+        it("should return undefined when the error is not an Axios error", async () => {
+            vi.mocked(api.post).mockRejectedValueOnce(new Error("Error cualquiera"));
+
+            const result = await forgotPassword(mockData);
+
+            expect(result).toBeUndefined();
+        });
+
+        it("should return undefined when Axios error has no response", async () => {
+            const axiosError = {
+                isAxiosError: true,
+            };
+
+            vi.mocked(api.post).mockRejectedValueOnce(axiosError);
+
+            const result = await forgotPassword(mockData);
+
+            expect(result).toBeUndefined();
         });
     });
 
@@ -148,6 +228,26 @@ describe("Auth Service", () => {
 
             expect(api.post).toHaveBeenCalledWith("/auth/reset-password", mockData);
             expect(result).toEqual(mockResponse);
+        });
+
+        it("should return undefined when the error is not an Axios error", async () => {
+            vi.mocked(api.post).mockRejectedValueOnce(new Error("Error cualquiera"));
+
+            const result = await resetPassword(mockData);
+
+            expect(result).toBeUndefined();
+        });
+
+        it("should return undefined when Axios error has no response", async () => {
+            const axiosError = {
+                isAxiosError: true,
+            };
+
+            vi.mocked(api.post).mockRejectedValueOnce(axiosError);
+
+            const result = await resetPassword(mockData);
+
+            expect(result).toBeUndefined();
         });
     });
 });

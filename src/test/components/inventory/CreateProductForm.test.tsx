@@ -117,8 +117,8 @@ describe("CreateProductForm", () => {
 
         await userEvent.click(submitButton);
 
-        expect(screen.getByText("La cantidad no puede ser menor a 0")).toBeInTheDocument();
-        expect(screen.getByText("El precio no puede ser menor a 0")).toBeInTheDocument();
+        expect(await screen.findByText("La cantidad no puede ser menor a 0")).toBeInTheDocument();
+        expect(await screen.findByText("El precio no puede ser menor a 0")).toBeInTheDocument();
         expect(mockedCreateProduct).not.toHaveBeenCalled();
     });
 
@@ -154,7 +154,7 @@ describe("CreateProductForm", () => {
         await userEvent.click(submitButton);
 
         expect(
-            screen.getByText(
+            await screen.findByText(
                 "Debe ser una URL válida (http/https) y terminar en una extensión de imagen (.jpg, .png, .webp)",
             ),
         ).toBeInTheDocument();
